@@ -18,4 +18,5 @@ export const serverConfig = {
   get apiUrl() { return required('API_URL'); },
   get apiKey() { return required('API_KEY'); },
   get googleClientId() { return required('GOOGLE_CLIENT_ID'); },
+  get githubClientId() { return process.env['GITHUB_CLIENT_ID'] ?? ''; },
 };

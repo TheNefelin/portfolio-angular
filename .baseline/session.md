@@ -5,7 +5,7 @@
 
 ## Tarea activa
 
-Multipart verificado: el BFF usa `express.raw()` y reenvía el body como Buffer; subida de imagen devuelve 200 + URL de Cloudinary. Pendiente real: tests de auth (backend), proveedores GitHub/Apple, error 400 en project.
+GitHub login implementado en el frontend: AuthGithubService (popup OAuth + polling), AuthService.loginGithub(code), AuthPage.loginGitHub cableado. Backend listo (exchange_code_for_token + verify). Apple sigue inactivo (backend listo, frontend pendiente). Pendiente real: proveedores Apple frontend (opcional, $99/año).
 
 ## Último avance comprobado
 

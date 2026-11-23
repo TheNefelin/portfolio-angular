@@ -6,6 +6,7 @@ import { AuthLoginComponent } from '@features/auth/components/auth-login-compone
 import { ErrorService } from '@core/services/error-service';
 import { ToastService } from '@core/services/toast-service';
 import { AuthGoogleService } from '@core/services/auth-google-service';
+import { AuthGithubService } from '@core/services/auth-github-service';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '@core/services/auth-service';
 import { Router } from '@angular/router';
@@ -24,6 +25,7 @@ export class AuthPage {
 
   private readonly session = inject(SessionService);
   private readonly authGoogleService = inject(AuthGoogleService);
+  private readonly authGithubService = inject(AuthGithubService);
   private readonly authService = inject(AuthService);
   private readonly errorService = inject(ErrorService);
   private readonly toastService = inject(ToastService);
@@ -49,7 +51,13 @@ export class AuthPage {
   }
 
   protected async loginGitHub(): Promise<void> {
-    return this.run('github');
+    return this.run('github', async () => {
+      const code = await this.authGithubService.getAuthorizationCode();
+      await firstValueFrom(this.authService.loginGithub({ code }));
+      const user = await firstValueFrom(this.session.getUser(true));
+      if (!user) throw new Error('No se pudo iniciar sesión');
+      await this.router.navigateByUrl(ROUTES_CONSTANTS.ADMIN.DASHBOARD);
+    });
   }
 
   protected async loginApple(): Promise<void> {

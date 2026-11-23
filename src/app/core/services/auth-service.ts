@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { ApiAuthGoogleRequest, ApiAuthLoginRequest, ApiAuthRegisterRequest, RegisterForm, UserProfile } from '@core/models/auth-profile';
+import { ApiAuthGoogleRequest, ApiAuthGithubRequest, ApiAuthLoginRequest, ApiAuthRegisterRequest, RegisterForm, UserProfile } from '@core/models/auth-profile';
 import { ApiService } from '@core/services/api-service';
 
 @Service()
@@ -11,6 +11,12 @@ export class AuthService {
   loginGoogle(item: ApiAuthGoogleRequest): Observable<void> {
     return this.apiService
       .create<unknown, ApiAuthGoogleRequest>(`${this.endpoint}/google`, item)
+      .pipe(map(() => void 0));
+  }
+
+  loginGithub(item: ApiAuthGithubRequest): Observable<void> {
+    return this.apiService
+      .create<unknown, ApiAuthGithubRequest>(`${this.endpoint}/github`, item)
       .pipe(map(() => void 0));
   }
 

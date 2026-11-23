@@ -9,5 +9,8 @@ import { serverConfig } from '@server/config';
 export const publicConfigRouter = Router();
 
 publicConfigRouter.get('/config', (_req, res) => {
-  res.json({ googleClientId: serverConfig.googleClientId });
+  res.json({
+    googleClientId: serverConfig.googleClientId,
+    githubClientId: serverConfig.githubClientId,
+  });
 });

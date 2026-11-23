@@ -27,6 +27,10 @@ export interface ApiAuthGoogleRequest {
   googleToken: string;
 }
 
+export interface ApiAuthGithubRequest {
+  code: string;
+}
+
 export interface ApiAuthLoginRequest {
   email: string;
   password: string;
