@@ -5,7 +5,7 @@ import { clearSession, readSession, setSession } from '@server/auth/session';
 export const authRouter = Router();
 
 // Login: FastAPI devuelve tokens → van a cookies HttpOnly, Angular recibe el resto.
-for (const name of ['google', 'login', 'register']) {
+for (const name of ['google', 'github', 'apple', 'login', 'register']) {
   authRouter.post(`/auth/${name}`, async (req, res, next) => {
     try {
       const upstream = await fetchUpstream(req, upstreamUrl(`/auth/${name}`));
