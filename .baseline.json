@@ -1,8 +1,8 @@
 {
     "schemaVersion":  1,
-    "baselineVersion":  "0.6.0",
+    "baselineVersion":  "0.6.1",
     "mode":  "local",
-    "installedAt":  "2026-11-27T17:29:54.2331239-03:00",
+    "installedAt":  "2026-11-27T18:08:30.5435779-03:00",
     "skills":  [
                    "memoria",
                    "angular"
@@ -27,6 +27,6 @@
                   ".baseline/skills/angular/references/ssr.md":  "33FFB92B3BA67966D2C6FE8F9FD16CD348975DF13486D6A5731FFE20AD501A40",
                   ".baseline/skills/angular/SKILL.md":  "37EA1F8197FB03AC3C60309F7A3CE1D3E64EDCA54827EAAAD6E0CD25D4E16D47",
                   ".baseline/skills/memoria/SKILL.md":  "929E9B06B577A7CF71021C0EED501EBF35627BAE11DDB5E9A9EE946FF8D4D1D4",
-                  ".baseline/VERSION":  "29EF1BE9A3A40608EE71E155EB871CA34630E23BEEE9AF29441ABA9D0EA76D54"
+                  ".baseline/VERSION":  "14848C5F87427AE54B00BF9EB86BFD3FB6288E611D3AF1D7739EE09050CD46DF"
               }
 }
