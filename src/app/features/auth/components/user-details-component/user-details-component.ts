@@ -23,10 +23,6 @@ export class UserDetailsComponent {
     return fullName || this.userProfile().email || 'Usuario';
   });
   
-  protected readonly initial = computed(
-    () => this.displayName().trim().charAt(0).toUpperCase() || '?',
-  );
-
   protected readonly pictureUrl = computed(
     () => this.userProfile().picture_url || '/images/user.png',
   );
