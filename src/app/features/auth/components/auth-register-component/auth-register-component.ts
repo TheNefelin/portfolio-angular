@@ -20,8 +20,6 @@ export class AuthRegisterComponent {
 
   //-- SIGNALS ----------------------------------
   protected readonly errorMessage = signal<string | null>(null);
-
-  // Form de creación: sin fuente externa, por eso `signal` y no `linkedSignal`.
   protected readonly formData = signal<RegisterForm>({
     email: '',
     password: '',
