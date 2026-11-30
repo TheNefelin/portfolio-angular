@@ -40,6 +40,7 @@
 | Aceptado | Render por ruta: `/` Server, `/admin/**` Client, resto prerender. | SEO y datos por request en HOME; el admin es privado. |
 | Aceptado | Feedback con componentes montados una vez en `app.html`. | Sin consumidor, `confirm()` nunca resuelve y el borrado cuelga. |
 | Aceptado | `project` con página de formulario; el resto en modal. | Tiene selects y subida de imagen. |
+| Aceptado | `ProjectModel.sort` editable en el form admin; listado admin muestra columna Orden. | Control manual del orden del HOME. |
 | Aceptado | Se mantienen las dos URLs de privacy policy: `/privacy-policy/navaja-suiza` y `/navaja-suiza/privacy-policy`. | Ambas publicadas y con enlaces externos. |
 | Aceptado | Client ID de Google se sirve desde el BFF (`GET /ssr-api/config`); no se hardcodea en el frontend. | Fuente única de verdad: el `.env` del BFF. El front lo cachea en `AuthGoogleService` con preload. |
 | Aceptado | Sesión en cookies HttpOnly emitidas por el BFF, con CSRF y rate limiting. | Los tokens no llegan al bundle del navegador; el BFF los gestiona. |
@@ -55,5 +56,5 @@
 
 ## Estado
 
-- `pnpm test --watch=false`: 56 archivos, 61/61 (verificado el 2026-11-18).
+- `pnpm test --watch=false`: 57 archivos, 95/96 (1 fallo preexistente en auth-register por falta de provider Router).
 - `pnpm build` OK, 1 ruta prerenderizada; `pnpm lint` limpio (verificado el 2026-11-18).

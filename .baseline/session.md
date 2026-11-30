@@ -1,38 +1,30 @@
 # Sesión
 
-> Checkpoint local (fuera de Git): el punto de continuación de la tarea en curso, no un diario.
-> Mantenlo corto (~40 líneas) y reemplaza su contenido en vez de acumular. Sin transcripciones ni secretos.
+> Checkpoint local (fuera de Git): punto de continuación de la tarea en curso.
 
 ## Tarea activa
 
-GitHub login implementado en el frontend: AuthGithubService (popup OAuth + polling), AuthService.loginGithub(code), AuthPage.loginGitHub cableado. Backend listo (exchange_code_for_token + verify). Apple sigue inactivo (backend listo, frontend pendiente). Pendiente real: proveedores Apple frontend (opcional, $99/año).
+Campo `sort` integrado en el frontend: `ProjectModel.sort` editable en el form admin (input numérico "Orden") y columna "Orden" en el listado admin. Backend ya tenía `sort` (sort ASC, name ASC).
 
 ## Último avance comprobado
 
-Guard de `/admin` implementado. Admin layout usa `SessionService.getUser()` cacheado. Footer simplificado (sin dependencia de url-grp). LibraryPage creada con estante de libros (vertical, cuero negro, dorado). ConsoleComponent reescrito con RxJS (timer + take + repeat + takeUntilDestroyed, ciclo 3 min). Fuentes globales: Roboto, Cormorant, JetBrains Mono. Rate limiter ajustado (read: 50, write: 10, auth: 5). Multipart verificado end-to-end (BFF → API → Cloudinary, 200 + URL).
+Prerender documentado en app.routes.server.ts (los 3 modos + aviso de rebuild). DEVELOPMENT.md actualizado (decisión sort + estado de tests). Build OK, lint limpio, 95/96 tests (1 preexistente por Router provider en auth-register).
 
-## Archivos tocados (última sesión)
+## Archivos tocados
 
-- `src/server/bff.ts` (debug removido, multipart funciona)
-- `src/app/features/url-grp/pages/library-page/library-page.html`
-- `src/index.html` (fuentes)
-- `src/styles.css` (fuentes + @theme)
-- `src/app/shared/components/footer-component/footer-component.ts` (simplificado)
-- `src/app/shared/components/footer-component/footer-component.html` (simplificado)
-- `src/app/layouts/main-layout-component/main-layout-component.ts` (simplificado)
-- `src/app/layouts/main-layout-component/main-layout-component.html` (simplificado)
-- `src/app/layouts/admin-layout-component/admin-layout-component.ts` (simplificado)
-- `src/app/layouts/admin-layout-component/admin-layout-component.html` (simplificado)
-- `src/app/features/home/components/social-component/social-component.ts` (Twitch/YouTube comentados)
-- `DEVELOPMENT.md`
-- `.baseline/session.md`
+- src/app/features/project/models/project-model.ts
+- src/app/features/project/components/project-form-component/project-form-component.ts
+- src/app/features/project/components/project-form-component/project-form-component.html
+- src/app/features/project/pages/project-list-page/project-list-page.html
+- src/app/app.routes.server.ts
+- DEVELOPMENT.md
+- .baseline/session.md
 
 ## Pruebas ejecutadas y resultado real
 
-- `pnpm test --watch=false`: 56 archivos, 61/61.
-- `pnpm build`: OK, 1 ruta prerenderizada.
-- `pnpm lint`: limpio.
-- Multipart end-to-end: CREATE → 201, UPLOAD → 200 + URL de Cloudinary.
+- pnpm build: OK, 1 ruta prerenderizada (warning de budget preexistente).
+- pnpm lint: limpio.
+- pnpm test --watch=false: 57 archivos, 95/96 (1 preexistente).
 
 ## Bloqueos
 
@@ -40,4 +32,4 @@ Guard de `/admin` implementado. Admin layout usa `SessionService.getUser()` cach
 
 ## Siguiente paso
 
-Tests de auth en `portfolio-python` (aislar el fixture de `drop_all`). Proveedores GitHub/Apple. Error 400 en `POST /api/project`.
+Ninguno pendiente de funcionalidad. Commit pendiente de ejecutar por el usuario.

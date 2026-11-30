@@ -35,6 +35,7 @@ export class ProjectFormComponent {
       repo_url: item?.repo_url ?? null,
       app_url: item?.app_url ?? null,
       is_enabled: item?.is_enabled ?? false,
+      sort: item?.sort ?? 0,
       language_ids: item?.languages.map(e => e.id_language) ?? [],
       technology_ids: item?.technologies.map(e => e.id_technology) ?? []
     }
@@ -86,6 +87,12 @@ export class ProjectFormComponent {
 
   protected updateIsEnable(checked: boolean): void {
     this.formData.update(d => ({ ...d, is_enabled: checked }));
+  }
+
+  protected updateSort(value: string): void {
+    const parsed = Number(value);
+    this.formData.update(d => ({ ...d, sort: Number.isNaN(parsed) ? 0 : parsed }));
+    this.errorMessage.set(null);
   }
 
   protected updateLanguage(item: SelectItemModel): void {

@@ -60,6 +60,17 @@
           Activo
         </label>
       </fieldset>
+
+      <fieldset class="fieldset">
+        <label class="label" for="project-sort">Orden</label>
+        <input
+          id="project-sort"
+          #sortInput
+          type="number" class="input w-full" placeholder="0"
+          [value]="formData().sort"
+          (input)="updateSort(sortInput.value)"
+        />
+      </fieldset>
     </div>
   </section>
 

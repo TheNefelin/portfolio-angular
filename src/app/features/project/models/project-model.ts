@@ -6,6 +6,7 @@ export interface SaveProjectModel {
   repo_url: string | null;
   app_url: string | null;
   is_enabled: boolean;
+  sort: number;
   language_ids: number[];
   technology_ids: number[];
 }
@@ -16,6 +17,7 @@ export interface ProjectModel extends SaveProjectModel {
   app_url: string | null;
   img_url: string | null;
   is_enabled: boolean;
+  sort: number;
   created_at: string;
   updated_at: string;
   languages: LanguageModel[];
