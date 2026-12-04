@@ -42,23 +42,12 @@ export interface ApiAuthRegisterRequest {
   password: string;
 }
 
-// --- Respuesta de token común a login, register, google y refresh. ---------------------
+// --- Respuesta de token com?n a login, register, google y refresh. ---------------------
 export interface ApiAuthTokenResponse {
   access_token: string;
   refresh_token: string;
   token_type: string;
   expires_in: number;
-}
-
-// --- Formularios (UI) ------------------------------------------------------------------
-export interface LoginForm {
-  email: string;
-  password: string;
-}
-
-// --- Datos del formulario de registro (incluye confirmPassword, solo para validar). ----
-export interface RegisterForm extends LoginForm {
-  confirmPassword: string;
 }
 
 export interface UserProfile {

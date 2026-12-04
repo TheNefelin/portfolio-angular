@@ -24,8 +24,10 @@ export const serverRoutes: ServerRoute[] = [
   // Si cambias proyectos/urls en el admin, rebuild + redeploy para ver los cambios.
   { path: '', renderMode: RenderMode.Prerender },
   // Auth: login público, se renderiza en el servidor (datos por request).
-  { path: 'auth', renderMode: RenderMode.Server },
-  { path: 'auth/**', renderMode: RenderMode.Server },
+  { path: 'login', renderMode: RenderMode.Server },
+  { path: 'login/**', renderMode: RenderMode.Server },
+  { path: 'register', renderMode: RenderMode.Server },
+  { path: 'register/**', renderMode: RenderMode.Server },
   // Admin: privado, sin SEO. Se renderiza en el navegador (client-side).
   { path: 'admin', renderMode: RenderMode.Client },
   { path: 'admin/**', renderMode: RenderMode.Client },

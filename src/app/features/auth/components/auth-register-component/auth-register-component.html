@@ -1,5 +1,4 @@
 <form (ngSubmit)="submit()">
-
   <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4" 
     [disabled]="disabled()">
 
@@ -25,7 +24,7 @@
       (input)="updateConfirmPassword(confirmPasswordInput.value)" />
 
     <button type="submit" class="btn btn-neutral mt-4">
-      @if (isLoading()) {
+      @if (loading()) {
         <app-loading-component/>
         <span>Loading...</span>
       } @else {
@@ -33,7 +32,6 @@
       }
     </button>
 
-    <a class="link link-secondary">Login</a>
+    <a (click)="navigateToLogin.emit()" (keydown.enter)="navigateToLogin.emit()" (keydown.space)="navigateToLogin.emit()" tabindex="0" class="link link-secondary">Login</a>
   </fieldset>
-
 </form>

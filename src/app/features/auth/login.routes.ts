@@ -1,11 +1,11 @@
 import { Routes } from "@angular/router";
-import { AuthPage } from "@features/auth/pages/auth-page/auth-page";
 import { GithubCallbackPage } from "@features/auth/pages/github-callback-page/github-callback-page";
+import { LoginPage } from "@features/auth/pages/login-page/login-page";
 
 export const routes: Routes = [
   {
     path: '',
-    component: AuthPage
+    component: LoginPage
   },
   {
     path: 'github/callback',

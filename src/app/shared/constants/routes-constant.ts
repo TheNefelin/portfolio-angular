@@ -2,7 +2,8 @@ import { NavigateModel } from "@shared/models/navigate-model"
 
 export const ROUTES_CONSTANTS = {
   HOME: '/',
-  AUTH: '/auth',
+  LOGIN: '/login',
+  REGISTER: '/register',
   LIBRARY: '/library',
   FORBIDDEN: '/forbidden',
   ADMIN: {

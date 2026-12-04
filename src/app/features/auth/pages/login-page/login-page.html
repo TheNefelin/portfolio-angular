@@ -18,6 +18,7 @@
   <app-auth-login-component
     [loading]="isBusy('credentials')"
     [disabled]="disabled()"
-    (login)="loginAuth()"/>
+    (navigateToRegister)="navigateToRegister()"
+    (submitted)="loginAuth($event)"/>
 
 </section>

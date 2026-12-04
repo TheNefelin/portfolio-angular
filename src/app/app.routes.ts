@@ -17,8 +17,12 @@ export const routes: Routes = [
 				loadChildren: () => import("@features/home/home.routes").then((m) => m.routes),
 			},
 			{
-				path: "auth",
-				loadChildren: () => import("@features/auth/auth.routes").then((m) => m.routes),
+				path: "login",
+				loadChildren: () => import("@features/auth/login.routes").then((m) => m.routes),
+			},
+			{
+				path: "register",
+				loadChildren: () => import("@features/auth/register.routes").then((m) => m.routes),
 			},
 		],
 	},

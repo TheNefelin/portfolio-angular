@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { ApiAuthGoogleRequest, ApiAuthGithubRequest, ApiAuthLoginRequest, ApiAuthRegisterRequest, RegisterForm, UserProfile } from '@core/models/auth-profile';
+import { ApiAuthGoogleRequest, ApiAuthGithubRequest, ApiAuthLoginRequest, ApiAuthRegisterRequest, UserProfile } from '@core/models/auth-profile';
 import { ApiService } from '@core/services/api-service';
 
 @Service()
@@ -30,10 +30,9 @@ export class AuthService {
       .pipe(map(() => void 0));
   }
 
-  register(item: RegisterForm): Observable<void> {
-    const payload: ApiAuthRegisterRequest = { email: item.email, password: item.password };
+  register(item: ApiAuthRegisterRequest): Observable<void> {
     return this.apiService
-      .create<unknown, ApiAuthRegisterRequest>(`${this.endpoint}/register`, payload)
+      .create<unknown, ApiAuthRegisterRequest>(`${this.endpoint}/register`, item)
       .pipe(map(() => void 0));
   }
 

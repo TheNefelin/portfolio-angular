@@ -24,7 +24,7 @@ export function authGuard(requiredRole?: AuthRole): CanActivateFn {
     const router = inject(Router);
     return inject(SessionService).getUser().pipe(
       map((user) => {
-        if (!user) return router.createUrlTree([ROUTES_CONSTANTS.AUTH]);
+        if (!user) return router.createUrlTree([ROUTES_CONSTANTS.LOGIN]);
         if (requiredRole && user.role !== requiredRole) {
           return router.createUrlTree([ROUTES_CONSTANTS.FORBIDDEN]);
         }

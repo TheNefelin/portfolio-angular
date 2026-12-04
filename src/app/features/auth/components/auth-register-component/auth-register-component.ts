@@ -1,8 +1,7 @@
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { RegisterForm } from '@features/auth/models/auth-model';
 import { LoadingComponent } from '@shared/components/loading-component/loading-component';
 import { MessageErrorComponent } from '@shared/components/message-error-component/message-error-component';
-import { Router } from 'express';
 
 @Component({
   imports: [LoadingComponent, MessageErrorComponent],
@@ -10,15 +9,13 @@ import { Router } from 'express';
   templateUrl: './auth-register-component.html',
 })
 export class AuthRegisterComponent {
-  //-- SERVICES --------------------------------
-  private readonly router = inject(Router);
-  
-  //-- INPUTS & OUTPUTS -------------------------
-  readonly isLoading = input<boolean>(false);
+  //-- INPUTS / OUTPUTS ------------------------------------------------------
+  readonly loading = input<boolean>(false);
   readonly disabled = input<boolean>(false);
+  protected readonly navigateToLogin = output<void>();
   protected readonly submitted = output<RegisterForm>();
 
-  //-- SIGNALS ----------------------------------
+  //-- STATES --------------------------------------------------------------
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly formData = signal<RegisterForm>({
     email: '',
@@ -26,7 +23,7 @@ export class AuthRegisterComponent {
     confirmPassword: '',
   });
 
-  //-- METHODS ----------------------------------
+  //-- METHODS --------------------------------------------------------------
   protected updateEmail(value: string): void {
     this.formData.update(d => ({ ...d, email: value }));
     this.errorMessage.set(null);

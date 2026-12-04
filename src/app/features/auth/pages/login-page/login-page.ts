@@ -3,26 +3,27 @@ import { AuthGoogleComponent } from '@features/auth/components/auth-google-compo
 import { AuthGithubComponent } from '@features/auth/components/auth-github-component/auth-github-component';
 import { AuthAppleComponent } from '@features/auth/components/auth-apple-component/auth-apple-component';
 import { AuthLoginComponent } from '@features/auth/components/auth-login-component/auth-login-component';
-import { ErrorService } from '@core/services/error-service';
-import { ToastService } from '@core/services/toast-service';
+import { Router } from '@angular/router';
+import { SessionService } from '@core/services/session-service';
 import { AuthGoogleService } from '@core/services/auth-google-service';
 import { AuthGithubService } from '@core/services/auth-github-service';
-import { firstValueFrom } from 'rxjs';
 import { AuthService } from '@core/services/auth-service';
-import { Router } from '@angular/router';
+import { ErrorService } from '@core/services/error-service';
+import { ToastService } from '@core/services/toast-service';
+import { firstValueFrom } from 'rxjs';
 import { ROUTES_CONSTANTS } from '@shared/constants/routes-constant';
-import { SessionService } from '@core/services/session-service';
+import { LoginForm } from '@features/auth/models/auth-model';
 
 type AuthProvider = 'google' | 'github' | 'apple' | 'credentials';
 
 @Component({
   imports: [AuthGoogleComponent, AuthGithubComponent, AuthAppleComponent, AuthLoginComponent],
-  selector: 'app-auth-page',
-  templateUrl: './auth-page.html',
+  selector: 'app-login-page',
+  templateUrl: './login-page.html',
 })
-export class AuthPage {
+export class LoginPage {
+  //-- SERVICES --------------------------------------------------------------
   private readonly router = inject(Router);
-
   private readonly session = inject(SessionService);
   private readonly authGoogleService = inject(AuthGoogleService);
   private readonly authGithubService = inject(AuthGithubService);
@@ -30,6 +31,8 @@ export class AuthPage {
   private readonly errorService = inject(ErrorService);
   private readonly toastService = inject(ToastService);
 
+  //-- STATES ---------------------------------------------------------------
+  protected readonly isLogin = signal<boolean>(true); 
   protected readonly busy = signal<AuthProvider | null>(null);
   protected readonly disabled = computed(() => this.busy() !== null);
 
@@ -37,6 +40,7 @@ export class AuthPage {
     return this.busy() === provider;
   }
 
+  // FETCH-SERVICES-STATES --------------------------------------------------  
   protected async loginGoogle(): Promise<void> {
     return this.run('google', async () => {
       const googleToken = await this.authGoogleService.getAccessToken();
@@ -50,6 +54,7 @@ export class AuthPage {
     });
   }
 
+  // -- CRUD -----------------------------------------------------------------
   protected async loginGitHub(): Promise<void> {
     return this.run('github', async () => {
       const code = await this.authGithubService.getAuthorizationCode();
@@ -64,7 +69,8 @@ export class AuthPage {
     return this.run('apple');
   }
 
-  protected async loginAuth(): Promise<void> {
+  protected async loginAuth(form: LoginForm): Promise<void> {
+    console.log(form);
     return this.run('credentials');
   }
 
@@ -85,5 +91,10 @@ export class AuthPage {
     } finally {
       this.busy.set(null);
     }
+  }
+
+  //-- METHODS --------------------------------------------------------------
+  protected navigateToRegister(): void {
+    this.router.navigate([ROUTES_CONSTANTS.REGISTER]);    
   }
 }
