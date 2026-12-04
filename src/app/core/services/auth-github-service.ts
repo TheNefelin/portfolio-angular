@@ -5,7 +5,7 @@ import { ApiService } from '@core/services/api-service';
 import { LoggerService } from '@core/services/logger-service';
 
 const GITHUB_AUTHORIZE_URL = 'https://github.com/login/oauth/authorize';
-const GITHUB_CALLBACK_PATH = '/auth/github/callback';
+const GITHUB_CALLBACK_PATH = '/login/github/callback';
 const POPUP_WIDTH = 600;
 const POPUP_HEIGHT = 700;
 const POLL_INTERVAL_MS = 500;
@@ -47,7 +47,7 @@ export class AuthGithubService {
       throw new Error('GitHub login no configurado: falta GITHUB_CLIENT_ID en el BFF');
     }
 
-    const redirectUri = `${window.location.origin}/auth/github/callback`;
+    const redirectUri = `${window.location.origin}${GITHUB_CALLBACK_PATH}`;
     const authorizeUrl =
       `${GITHUB_AUTHORIZE_URL}?client_id=${encodeURIComponent(clientId)}` +
       `&scope=user:email&redirect_uri=${encodeURIComponent(redirectUri)}`;

@@ -39,7 +39,9 @@ export class AuthRegisterComponent {
     this.errorMessage.set(null);
   }
 
-  protected submit(): void {
+  protected submit(event: SubmitEvent): void {
+    // Sin FormsModule, (ngSubmit) no se dispara: se usa (submit) nativo.
+    event.preventDefault();
     const data = this.formData();
     const error = this.validate(data);
 

@@ -26,6 +26,9 @@ export const serverRoutes: ServerRoute[] = [
   // Auth: login público, se renderiza en el servidor (datos por request).
   { path: 'login', renderMode: RenderMode.Server },
   { path: 'login/**', renderMode: RenderMode.Server },
+  // Legacy del auth anterior (/auth): redirigen a /login (ver app.routes.ts).
+  { path: 'auth', renderMode: RenderMode.Server },
+  { path: 'auth/**', renderMode: RenderMode.Server },
   { path: 'register', renderMode: RenderMode.Server },
   { path: 'register/**', renderMode: RenderMode.Server },
   // Admin: privado, sin SEO. Se renderiza en el navegador (client-side).

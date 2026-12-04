@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { environment } from '@environments/environment';
 
 @Component({
   imports: [],
@@ -7,4 +8,5 @@ import { Component } from '@angular/core';
 })
 export class FooterComponent { 
   protected readonly getYear = new Date().getFullYear();
+  protected readonly version = environment.version;
 }

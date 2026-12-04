@@ -1,10 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
+import { environment } from '@environments/environment';
 
 @Service()
 export class ApiService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/ssr-api';
+  private readonly baseUrl = environment.ssrApiUrlPrefix;
 
   get<TResponse>(endpoint: string) {
     return this.http.get<TResponse>(`${this.baseUrl}/${endpoint}`);

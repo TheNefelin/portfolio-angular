@@ -26,6 +26,19 @@ export const routes: Routes = [
 			},
 		],
 	},
+	// Rutas legacy del auth anterior (/auth): redirigen a las nuevas.
+	{
+		path: "auth",
+		redirectTo: "login",
+		pathMatch: "full",
+	},
+	{
+		path: "auth/github/callback",
+		redirectTo: ({ queryParams }) => {
+			const query = new URLSearchParams(queryParams as Record<string, string>).toString();
+			return query ? `/login/github/callback?${query}` : "/login/github/callback";
+		},
+	},
 	{
 		path: "admin",
 		component: AdminLayoutComponent,

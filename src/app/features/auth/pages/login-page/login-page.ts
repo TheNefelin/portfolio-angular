@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { AuthGoogleComponent } from '@features/auth/components/auth-google-component/auth-google-component';
 import { AuthGithubComponent } from '@features/auth/components/auth-github-component/auth-github-component';
@@ -10,8 +11,9 @@ import { AuthGithubService } from '@core/services/auth-github-service';
 import { AuthService } from '@core/services/auth-service';
 import { ErrorService } from '@core/services/error-service';
 import { ToastService } from '@core/services/toast-service';
+import { UserProfile } from '@core/models/auth-profile';
 import { firstValueFrom } from 'rxjs';
-import { ROUTES_CONSTANTS } from '@shared/constants/routes-constant';
+import { Role, ROUTES_CONSTANTS } from '@shared/constants/routes-constant';
 import { LoginForm } from '@features/auth/models/auth-model';
 
 type AuthProvider = 'google' | 'github' | 'apple' | 'credentials';
@@ -32,7 +34,6 @@ export class LoginPage {
   private readonly toastService = inject(ToastService);
 
   //-- STATES ---------------------------------------------------------------
-  protected readonly isLogin = signal<boolean>(true); 
   protected readonly busy = signal<AuthProvider | null>(null);
   protected readonly disabled = computed(() => this.busy() !== null);
 
@@ -40,17 +41,14 @@ export class LoginPage {
     return this.busy() === provider;
   }
 
-  // FETCH-SERVICES-STATES --------------------------------------------------  
+  // FETCH-SERVICES-STATES --------------------------------------------------
   protected async loginGoogle(): Promise<void> {
     return this.run('google', async () => {
       const googleToken = await this.authGoogleService.getAccessToken();
       await firstValueFrom(this.authService.loginGoogle({ googleToken }));
-  
+
       // Vuelve a preguntar al servidor: sin esto el guard sigue creyendo que no hay sesión.
-      const user = await firstValueFrom(this.session.getUser(true));
-      if (!user) throw new Error('No se pudo iniciar sesión');
-  
-      await this.router.navigateByUrl(ROUTES_CONSTANTS.ADMIN.DASHBOARD);
+      await this.goAfterLogin();
     });
   }
 
@@ -59,9 +57,7 @@ export class LoginPage {
     return this.run('github', async () => {
       const code = await this.authGithubService.getAuthorizationCode();
       await firstValueFrom(this.authService.loginGithub({ code }));
-      const user = await firstValueFrom(this.session.getUser(true));
-      if (!user) throw new Error('No se pudo iniciar sesión');
-      await this.router.navigateByUrl(ROUTES_CONSTANTS.ADMIN.DASHBOARD);
+      await this.goAfterLogin();
     });
   }
 
@@ -70,11 +66,16 @@ export class LoginPage {
   }
 
   protected async loginAuth(form: LoginForm): Promise<void> {
-    console.log(form);
-    return this.run('credentials');
+    return this.run('credentials', async () => {
+      await firstValueFrom(this.authService.login({
+        email: form.email.trim(),
+        password: form.password,
+      }));
+      await this.goAfterLogin();
+    });
   }
 
-  // Solo Google tiene backend. Los demás avisan en vez de comer el click.
+  // Apple todavía no tiene backend: avisa en vez de comer el click.
   private async run(provider: AuthProvider, action?: () => Promise<void>): Promise<void> {
     if (this.busy()) return;
 
@@ -87,14 +88,30 @@ export class LoginPage {
     try {
       await action();
     } catch (error) {
-      this.errorService.show(error instanceof Error ? error.message : 'Error al iniciar sesión');
+      // Los errores HTTP ya los muestra el errorInterceptor (modal global).
+      if (!(error instanceof HttpErrorResponse)) {
+        this.errorService.show(error instanceof Error ? error.message : 'Error al iniciar sesión');
+      }
     } finally {
       this.busy.set(null);
     }
   }
 
+  /** Refresca la sesión y lleva al panel si es admin; cualquier otro usuario va al HOME. */
+  private async goAfterLogin(): Promise<void> {
+    const user = await firstValueFrom(this.session.getUser(true));
+    if (!user) throw new Error('No se pudo iniciar sesión');
+
+    const target: string = this.isAdmin(user) ? ROUTES_CONSTANTS.ADMIN.DASHBOARD : ROUTES_CONSTANTS.HOME;
+    await this.router.navigateByUrl(target);
+  }
+
+  private isAdmin(user: UserProfile): boolean {
+    return user.role === Role.Admin;
+  }
+
   //-- METHODS --------------------------------------------------------------
   protected navigateToRegister(): void {
-    this.router.navigate([ROUTES_CONSTANTS.REGISTER]);    
+    this.router.navigate([ROUTES_CONSTANTS.REGISTER]);
   }
 }

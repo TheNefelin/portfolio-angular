@@ -30,11 +30,11 @@ describe('authGuard', () => {
     });
   }
 
-  it('should redirect to /auth when no session', () => {
+  it('should redirect to /login when no session', () => {
     sessionSpy.getUser.mockReturnValue(of(null));
     let resolved: unknown;
     runGuard().subscribe((v: unknown) => (resolved = v));
-    expect((resolved as UrlTree).toString()).toContain('/auth');
+    expect((resolved as UrlTree).toString()).toContain('/login');
   });
 
   it('should allow access for admin role', () => {

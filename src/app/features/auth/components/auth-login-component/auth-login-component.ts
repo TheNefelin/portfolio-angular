@@ -33,7 +33,9 @@ export class AuthLoginComponent {
     this.errorMessage.set(null);
   }
   
-  protected submit(): void {
+  protected submit(event: SubmitEvent): void {
+    // Sin FormsModule, (ngSubmit) no se dispara: se usa (submit) nativo.
+    event.preventDefault();
     const data = this.formData();
     const error = this.validate(data);
 
@@ -50,7 +52,6 @@ export class AuthLoginComponent {
     if (!d.email) return 'El email es obligatorio';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return 'Formato de email inválido';
     if (!d.password) return 'La contraseña es obligatoria';
-    if (d.password.length < 8) return 'La contraseña debe tener al menos 8 caracteres';
     if (d.password.length > 128) return 'La contraseña es demasiado larga';
     return null;
   }  

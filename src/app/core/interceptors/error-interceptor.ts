@@ -34,7 +34,15 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         }
       }
 
-      errorService.show(`[${status}] ${message}`);
+      // La sonda de sesión (auth/me) responde 401 cuando no hay sesión: es lo
+      // esperado y no debe abrir un modal. Sin sesión el guard redirige a /login.
+      const isSessionProbe =
+        /\/auth\/me$/.test(req.url) && (status === 401 || status === 403);
+
+      if (!isSessionProbe) {
+        errorService.show(`[${status}] ${message}`);
+      }
+
       return throwError(() => error);
     }),
   );
