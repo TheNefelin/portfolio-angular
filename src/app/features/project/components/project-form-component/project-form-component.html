@@ -1,4 +1,4 @@
-<form (ngSubmit)="submit()" class="fieldset bg-base-200 border-base-300 rounded-box border p-4 grid gap-4">
+<form (submit)="submit($event)" class="fieldset bg-base-200 border-base-300 rounded-box border p-4 grid gap-4">
   @if (errorMessage()) {
     <app-message-error-component [message]="errorMessage()"/>
   }

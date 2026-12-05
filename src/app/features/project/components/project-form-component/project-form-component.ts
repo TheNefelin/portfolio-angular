@@ -127,7 +127,11 @@ export class ProjectFormComponent {
     this.selectedFile.set(file);
   }
 
-  protected submit(): void {
+  protected submit(event?: SubmitEvent): void {
+    // Sin FormsModule, (ngSubmit) no se dispara: se usa el submit nativo y se
+    // evita la recarga (p. ej. al presionar Enter en un input).
+    event?.preventDefault();
+
     const name = this.formData().name.trim();
     if (!name || name.length > 50) {
       this.errorMessage.set('El nombre debe tener entre 1 y 50 caracteres');

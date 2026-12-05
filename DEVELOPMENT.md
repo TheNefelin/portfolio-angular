@@ -48,7 +48,6 @@
 ## Pendientes
 
 - Registro: MVP con auto-login -> HOME; falta verificación por correo (fase 2).
-- `project-form-component` usa `(ngSubmit)` sin `FormsModule`: falta migrarlo a `(submit)` (hoy recarga).
 - GitHub: registrar `.../login/github/callback` como callback URL de la OAuth App.
 - Seguridad: `state` en OAuth de GitHub; auditoría de logins fallidos; email verificado, reset y name/lastname.
 
