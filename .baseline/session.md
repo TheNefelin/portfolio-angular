@@ -4,19 +4,18 @@
 
 ## Tarea activa
 
-Cerrada: `state` en GitHub OAuth y redirect post-login restaurado (no admin -> `/forbidden`). Commit pendiente del usuario.
+Cerrada: anclas del HOME verificadas y corregidas. Commit pendiente del usuario (`styles.css`).
 
 ## Último avance comprobado
 
-- `AuthGithubService` genera `crypto.randomUUID()` por intento, lo envía en la URL de autorización y rechaza el callback si el `state` no coincide (`invalid_state`).
-- `LoginPage.goAfterLogin()`: admin -> `/admin`, cualquier otro rol -> `/forbidden` (comportamiento original). Registro (auto-login) sigue yendo a HOME.
-- Verificado en navegador (localhost:4200): la URL incluye `state` UUID y un callback con `state` incorrecto se rechaza sin llamar a la API.
+- Las anclas del navbar (`#id_me`, `#id_Experience`, `#id_projects`, `#id_certifications`) apuntan a ids existentes.
+- El navbar es sticky (64px) y tapaba el título de la sección al saltar: se agregó `scroll-padding-top: 5rem` en `src/styles.css`.
+- Verificado en navegador (localhost:4200): cada ancla deja la sección a 80px del top, 16px bajo el navbar.
+- Antes en esta línea de trabajo: `state` en GitHub OAuth y redirect post-login no admin -> `/forbidden` (ya commiteados).
 
 ## Archivos tocados
 
-- src/app/core/services/auth-github-service.ts
-- src/app/features/auth/pages/login-page/login-page.ts
-- DEVELOPMENT.md
+- src/styles.css
 - .baseline/session.md
 
 ## Pruebas ejecutadas y resultado real
@@ -24,14 +23,13 @@ Cerrada: `state` en GitHub OAuth y redirect post-login restaurado (no admin -> `
 - pnpm lint: limpio.
 - pnpm build: OK (warning de budget inicial).
 - pnpm test --watch=false: 58 archivos, 97/97.
-- Manual: callback con `state` incorrecto -> modal `invalid_state`, sin request.
+- Manual: 4 anclas del navbar con `top=80`, `navBottom=64`, hash correcto.
 
 ## Bloqueos
 
-- El flujo exitoso de GitHub no se probó: requiere registrar `.../login/github/callback` en la OAuth App.
+- Ninguno.
 
 ## Siguiente paso
 
-- Registrar `.../login/github/callback` en la OAuth App de GitHub (tarea del usuario).
-- Backend: auditoría de logins fallidos y pen testing.
-- Producto: verificación de email (fase 2).
+- Siguiente de la lista de fáciles: warning de budget del build (503.96 kB vs 500 kB).
+- Después: error 400 al crear `project` (DuplicateNameError).

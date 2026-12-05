@@ -14,6 +14,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* El navbar es sticky (64px): deja aire bajo él al saltar a un ancla. */
+  scroll-padding-top: 5rem;
 }
 
 /* Chrome, Safari */
