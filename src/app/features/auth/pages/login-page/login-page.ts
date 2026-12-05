@@ -97,12 +97,12 @@ export class LoginPage {
     }
   }
 
-  /** Refresca la sesión y lleva al panel si es admin; cualquier otro usuario va al HOME. */
+  /** Refresca la sesión y lleva al panel solo si es admin; el resto va al FORBIDDEN. */
   private async goAfterLogin(): Promise<void> {
     const user = await firstValueFrom(this.session.getUser(true));
     if (!user) throw new Error('No se pudo iniciar sesión');
 
-    const target: string = this.isAdmin(user) ? ROUTES_CONSTANTS.ADMIN.DASHBOARD : ROUTES_CONSTANTS.HOME;
+    const target: string = this.isAdmin(user) ? ROUTES_CONSTANTS.ADMIN.DASHBOARD : ROUTES_CONSTANTS.FORBIDDEN;
     await this.router.navigateByUrl(target);
   }
 

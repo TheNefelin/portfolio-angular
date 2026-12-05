@@ -47,10 +47,14 @@ export class AuthGithubService {
       throw new Error('GitHub login no configurado: falta GITHUB_CLIENT_ID en el BFF');
     }
 
+    // `state` ata la respuesta a esta petición: GitHub lo devuelve intacto en el
+    // callback y así se descarta un code ajeno (CSRF de login / code injection).
+    const state = crypto.randomUUID();
     const redirectUri = `${window.location.origin}${GITHUB_CALLBACK_PATH}`;
     const authorizeUrl =
       `${GITHUB_AUTHORIZE_URL}?client_id=${encodeURIComponent(clientId)}` +
-      `&scope=user:email&redirect_uri=${encodeURIComponent(redirectUri)}`;
+      `&scope=user:email&redirect_uri=${encodeURIComponent(redirectUri)}` +
+      `&state=${encodeURIComponent(state)}`;
 
     const popup = window.open(
       authorizeUrl,
@@ -89,10 +93,13 @@ export class AuthGithubService {
             const params = new URL(url).searchParams;
             const code = params.get('code');
             const error = params.get('error');
+            const returnedState = params.get('state');
             popup.close();
 
             if (error) {
               reject(new Error(error));
+            } else if (returnedState !== state) {
+              reject(new Error('invalid_state'));
             } else if (code) {
               resolve(code);
             } else {

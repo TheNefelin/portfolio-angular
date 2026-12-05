@@ -26,7 +26,7 @@
 - `ApiService` llama a `/ssr-api/{ruta}` **sin** `/api`: `API_URL` ya termina en `/api` y el BFF concatena. `src/server.ts` agrega `X-API-Key` y reenvía status y JSON.
 - Feedback: `errorInterceptor` → `ErrorService` → `modal-error`; `ConfirmService` (promesa) → `modal-confirm`; `MutationService` → `ToastService` → `toast`. Se montan una vez en `app.html`.
 - CRUD: `url-grp`, `url`, `language` y `technology` usan modal; `project` usa `/admin/project/form` y `/admin/project/form/:id`.
-- Auth: `/login` (`LoginPage`) y `/register` (`RegisterPage`) cableados end-to-end; tras login/registro se redirige por rol (admin -> `/admin`, user -> HOME). Callback de GitHub: `/login/github/callback`; `/auth` y `/auth/github/callback` son redirects legacy. La sesión vive en cookies HttpOnly del BFF (ver Seguridad). `SessionService` cachea el perfil; `authGuard` protege `/admin` y redirige a `/login`.
+- Auth: `/login` (`LoginPage`) y `/register` (`RegisterPage`) cableados end-to-end; tras login, admin -> `/admin` y el resto -> `/forbidden`; tras registro (auto-login) -> HOME. Callback de GitHub: `/login/github/callback`; `/auth` y `/auth/github/callback` son redirects legacy. La sesión vive en cookies HttpOnly del BFF (ver Seguridad). `SessionService` cachea el perfil; `authGuard` protege `/admin` y redirige a `/login`.
 
 ## Decisiones
 
@@ -49,7 +49,7 @@
 
 - Registro: MVP con auto-login -> HOME; falta verificación por correo (fase 2).
 - GitHub: registrar `.../login/github/callback` como callback URL de la OAuth App.
-- Seguridad: `state` en OAuth de GitHub; auditoría de logins fallidos; email verificado, reset y name/lastname.
+- Seguridad: auditoría de logins fallidos; email verificado, reset y name/lastname.
 
 ## Seguridad
 
