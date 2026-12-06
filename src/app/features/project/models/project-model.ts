@@ -1,6 +1,7 @@
 import { LanguageModel } from "@features/language/models/language-model";
 import { TechnologyModel } from "@features/technology/models/technology-model";
 
+/** ProjectRequest del backend: ids para asociar lenguajes y tecnologías. */
 export interface SaveProjectModel {
   name: string;
   repo_url: string | null;
@@ -11,11 +12,14 @@ export interface SaveProjectModel {
   technology_ids: number[];
 }
 
-export interface ProjectModel extends SaveProjectModel {
+/** ProjectResponse del backend: relaciones ya resueltas, sin ids. */
+export interface ProjectModel {
   id_project: number;
   name: string;
-  app_url: string | null;
+  description: string | null;
   img_url: string | null;
+  repo_url: string | null;
+  app_url: string | null;
   is_enabled: boolean;
   sort: number;
   created_at: string;

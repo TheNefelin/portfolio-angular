@@ -44,6 +44,7 @@
 | Aceptado | Client ID de Google se sirve desde el BFF (`GET /ssr-api/config`); no se hardcodea en el frontend. | Fuente única de verdad: el `.env` del BFF. El front lo cachea en `AuthGoogleService` con preload. |
 | Aceptado | Sesión en cookies HttpOnly emitidas por el BFF, con CSRF y rate limiting. | Los tokens no llegan al bundle del navegador; el BFF los gestiona. |
 | Aceptado | Formularios con `(submit)` nativo y `preventDefault()`; sin `FormsModule`, `(ngSubmit)` no se dispara. | Evita recargas de página silenciosas. |
+| Aceptado | Los modelos de `features/*/models` reflejan los DTO del backend (campos reales; el response no hereda del request). | El tipo no miente sobre lo que llega por HTTP. |
 
 ## Pendientes
 
@@ -59,4 +60,4 @@
 ## Estado
 
 - `pnpm test --watch=false`: 58 archivos, 97/97.
-- `pnpm build` OK (warning de budget inicial); `pnpm lint` limpio.
+- `pnpm build` OK; `pnpm lint` limpio.

@@ -133,8 +133,8 @@ export class ProjectFormComponent {
     event?.preventDefault();
 
     const name = this.formData().name.trim();
-    if (!name || name.length > 50) {
-      this.errorMessage.set('El nombre debe tener entre 1 y 50 caracteres');
+    if (!name || name.length > 100) {
+      this.errorMessage.set('El nombre debe tener entre 1 y 100 caracteres');
       return;
     }
 

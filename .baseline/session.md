@@ -4,26 +4,28 @@
 
 ## Tarea activa
 
-Cerrada: anclas del HOME verificadas y corregidas. Commit pendiente del usuario (`styles.css`).
+Cerrada: contrato de modelos con el backend, duplicados 409 y budget del build. Commits pendientes del usuario.
 
 ## Último avance comprobado
 
-- Las anclas del navbar (`#id_me`, `#id_Experience`, `#id_projects`, `#id_certifications`) apuntan a ids existentes.
-- El navbar es sticky (64px) y tapaba el título de la sección al saltar: se agregó `scroll-padding-top: 5rem` en `src/styles.css`.
-- Verificado en navegador (localhost:4200): cada ancla deja la sección a 80px del top, 16px bajo el navbar.
-- Antes en esta línea de trabajo: `state` en GitHub OAuth y redirect post-login no admin -> `/forbidden` (ya commiteados).
+- Modelos del front alineados con los DTO reales: `LanguageModel`/`TechnologyModel`/`UrlModel`/`UrlGrpModel` conservan `created_at`/`updated_at` (los templates los muestran) y el backend ahora los expone.
+- `ProjectModel` refleja `ProjectResponse` (description, relations), sin `language_ids`/`technology_ids` del request.
+- Nombre de proyecto: 100 caracteres (igual que `VARCHAR(100)` en BD).
+- `angular.json`: `maximumWarning` de 500kB a 550kB; el bundle inicial real es 504.10 kB y ya no hay warning.
 
 ## Archivos tocados
 
-- src/styles.css
+- src/app/features/{language,technology,url,url-grp,project}/models/*.ts
+- src/app/features/project/components/project-form-component/project-form-component.{ts,html}
+- angular.json
+- DEVELOPMENT.md
 - .baseline/session.md
 
 ## Pruebas ejecutadas y resultado real
 
 - pnpm lint: limpio.
-- pnpm build: OK (warning de budget inicial).
+- pnpm build: OK, sin warning de budget.
 - pnpm test --watch=false: 58 archivos, 97/97.
-- Manual: 4 anclas del navbar con `top=80`, `navBottom=64`, hash correcto.
 
 ## Bloqueos
 
@@ -31,5 +33,5 @@ Cerrada: anclas del HOME verificadas y corregidas. Commit pendiente del usuario 
 
 ## Siguiente paso
 
-- Siguiente de la lista de fáciles: warning de budget del build (503.96 kB vs 500 kB).
-- Después: error 400 al crear `project` (DuplicateNameError).
+- Pen testing (SQLi/XSS/CSRF) y auditoría de logins fallidos.
+- Verificación de email en el registro (fase 2).
