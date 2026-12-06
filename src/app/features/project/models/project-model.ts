@@ -4,6 +4,7 @@ import { TechnologyModel } from "@features/technology/models/technology-model";
 /** ProjectRequest del backend: ids para asociar lenguajes y tecnologías. */
 export interface SaveProjectModel {
   name: string;
+  description: string | null;
   repo_url: string | null;
   app_url: string | null;
   is_enabled: boolean;

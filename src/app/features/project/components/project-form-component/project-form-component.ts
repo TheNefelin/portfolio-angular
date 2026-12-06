@@ -32,6 +32,7 @@ export class ProjectFormComponent {
 
     return {
       name: item?.name ?? '',
+      description: item?.description ?? null,
       repo_url: item?.repo_url ?? null,
       app_url: item?.app_url ?? null,
       is_enabled: item?.is_enabled ?? false,
@@ -72,6 +73,11 @@ export class ProjectFormComponent {
 
   protected updateName(value: string): void {
     this.formData.update(d => ({ ...d, name: value }));
+    this.errorMessage.set(null);
+  }
+
+  protected updateDescription(value: string): void {
+    this.formData.update(d => ({ ...d, description: value }));
     this.errorMessage.set(null);
   }
 
@@ -139,7 +145,7 @@ export class ProjectFormComponent {
     }
 
     this.submitted.emit({
-      data: { ...this.formData(), name },
+      data: { ...this.formData(), name, description: this.formData().description?.trim() || null },
       file: this.selectedFile()
     });
     this.errorMessage.set(null);

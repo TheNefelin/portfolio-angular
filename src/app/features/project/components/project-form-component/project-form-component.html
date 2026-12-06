@@ -26,6 +26,18 @@
       </fieldset>
 
       <fieldset class="fieldset">
+        <label class="label" for="project-description">Descripción</label>
+        <textarea
+          id="project-description"
+          #description
+          rows="3"
+          class="textarea w-full" placeholder="Descripción"
+          [value]="formData().description ?? ''"
+          (input)="updateDescription(description.value)"
+        ></textarea>
+      </fieldset>
+
+      <fieldset class="fieldset">
         <label class="label" for="project-repo-url">Repo Url</label>
         <input
           id="project-repo-url"

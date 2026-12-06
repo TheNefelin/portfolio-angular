@@ -4,18 +4,19 @@
 
 ## Tarea activa
 
-Cerrada: contrato de modelos con el backend, duplicados 409 y budget del build. Commits pendientes del usuario.
+Cerrada: `description` editable en el formulario de proyectos. Commit pendiente del usuario.
 
 ## Último avance comprobado
 
-- Modelos del front alineados con los DTO reales: `LanguageModel`/`TechnologyModel`/`UrlModel`/`UrlGrpModel` conservan `created_at`/`updated_at` (los templates los muestran) y el backend ahora los expone.
+- `SaveProjectModel.description` + textarea en `project-form-component`; se inicializa desde el proyecto y se envía con trim (vacío -> null).
+- El backend ya lo soportaba (`ProjectRequest.description` opcional, `Project.description` TEXT); no hubo cambios en la API.
 - `ProjectModel` refleja `ProjectResponse` (description, relations), sin `language_ids`/`technology_ids` del request.
 - Nombre de proyecto: 100 caracteres (igual que `VARCHAR(100)` en BD).
-- `angular.json`: `maximumWarning` de 500kB a 550kB; el bundle inicial real es 504.10 kB y ya no hay warning.
+- `angular.json`: `maximumWarning` 500kB -> 550kB; bundle inicial 504.10 kB, sin warning.
 
 ## Archivos tocados
 
-- src/app/features/{language,technology,url,url-grp,project}/models/*.ts
+- src/app/features/project/models/project-model.ts
 - src/app/features/project/components/project-form-component/project-form-component.{ts,html}
 - angular.json
 - DEVELOPMENT.md
