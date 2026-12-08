@@ -32,7 +32,7 @@
 
 | Estado | Decisión | Motivo |
 |---|---|---|
-| Aceptado | App única: HOME público + admin de portfolio; del admin de referencia solo se migra `features/portfolio/`. | Un solo despliegue; Game Guides es otro producto. |
+| Aceptado | App única: HOME público + admin de portfolio. | Un solo despliegue. |
 | Aceptado | BFF `/ssr-api/{ruta}` sin namespace; `API_URL` ya incluye `/api` y la key solo vive en el proceso del servidor. | Evita `/api/api/...` y que la key quede en el bundle. |
 | Aceptado | Entorno con `process.loadEnvFile()`; el entorno del proceso manda. | Sin dependencias extra. |
 | Aceptado | `allowedHosts` explícito con `NG_ALLOWED_HOSTS`. | Angular rechaza hosts no declarados. |
@@ -41,11 +41,12 @@
 | Aceptado | `project` con página de formulario; el resto en modal. | Tiene selects y subida de imagen. |
 | Aceptado | `ProjectModel.sort` editable en el form admin; listado admin muestra columna Orden. | Control manual del orden del HOME. |
 | Aceptado | Se mantienen las dos URLs de privacy policy. | No romper enlaces publicados. |
-| Aceptado | Client ID de Google se sirve desde el BFF (`GET /ssr-api/config`); no se hardcodea en el frontend. | Fuente única de verdad: el `.env` del BFF. El front lo cachea en `AuthGoogleService` con preload. |
+| Aceptado | Client ID de Google desde el BFF (`GET /ssr-api/config`), cacheado en `AuthGoogleService`. | Fuente única de verdad: el `.env` del BFF; nada hardcodeado en el front. |
 | Aceptado | Sesión en cookies HttpOnly emitidas por el BFF, con CSRF y rate limiting. | Los tokens no llegan al bundle del navegador; el BFF los gestiona. |
 | Aceptado | Formularios con `(submit)` nativo y `preventDefault()`; sin `FormsModule`, `(ngSubmit)` no se dispara. | Evita recargas de página silenciosas. |
 | Aceptado | Los modelos de `features/*/models` reflejan los DTO del backend (campos reales; el response no hereda del request). | El tipo no miente sobre lo que llega por HTTP. |
 | Aceptado | Cabeceras de seguridad en el BFF (CSP con `'unsafe-inline'` por scripts inline del SSR, XFO DENY, nosniff, Referrer-Policy, HSTS en HTTPS). | Mitiga clickjacking y sniffing. |
+| Aceptado | Un 401 fuera de login limpia la sesión y redirige a `/login` con aviso único. | La caché dejaba pasar el guard con sesión vencida. |
 
 ## Pendientes
 
@@ -59,5 +60,5 @@
 
 ## Estado
 
-- `pnpm test --watch=false`: 58 archivos, 97/97.
+- `pnpm test --watch=false`: 61 archivos, 105/105.
 - `pnpm build` OK; `pnpm lint` limpio.

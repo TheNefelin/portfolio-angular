@@ -1,10 +1,22 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { ErrorService } from '@core/services/error-service';
+import { SessionService } from '@core/services/session-service';
+import { ToastService } from '@core/services/toast-service';
+import { ROUTES_CONSTANTS } from '@shared/constants/routes-constant';
 import { catchError, throwError } from 'rxjs';
+
+/** Un 401 aquí significa credenciales inválidas, no sesión vencida. */
+const AUTH_ENDPOINTS = /\/auth\/(login|register|google|github|apple)$/;
+/** Sonda de sesión: el guard ya redirige cuando no hay sesión. */
+const SESSION_PROBE = /\/auth\/me$/;
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const errorService = inject(ErrorService);
+  const session = inject(SessionService);
+  const router = inject(Router);
+  const toastService = inject(ToastService);
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
@@ -36,10 +48,22 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
       // La sonda de sesión (auth/me) responde 401 cuando no hay sesión: es lo
       // esperado y no debe abrir un modal. Sin sesión el guard redirige a /login.
-      const isSessionProbe =
-        /\/auth\/me$/.test(req.url) && (status === 401 || status === 403);
+      const isSessionProbe = SESSION_PROBE.test(req.url) && (status === 401 || status === 403);
 
-      if (!isSessionProbe) {
+      // 401 fuera de login/registro: el BFF ya intentó refrescar y la sesión no
+      // vale. Se limpia la caché (el guard dejaría pasar con el perfil viejo) y
+      // se vuelve al login. Varias peticiones en paralelo comparten un solo aviso.
+      const isExpiredSession =
+        status === 401 && !AUTH_ENDPOINTS.test(req.url) && !SESSION_PROBE.test(req.url);
+
+      if (isExpiredSession) {
+        const hadSession = session.user() !== null;
+        session.clear();
+        if (hadSession) {
+          toastService.show('Tu sesión expiró. Inicia sesión de nuevo.', 'info');
+        }
+        void router.navigate([ROUTES_CONSTANTS.LOGIN]);
+      } else if (!isSessionProbe) {
         errorService.show(`[${status}] ${message}`);
       }
 

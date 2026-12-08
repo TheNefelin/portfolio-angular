@@ -23,12 +23,10 @@ export const serverRoutes: ServerRoute[] = [
   // HOME: prerenderizado en build time. Datos congelados hasta el próximo build.
   // Si cambias proyectos/urls en el admin, rebuild + redeploy para ver los cambios.
   { path: '', renderMode: RenderMode.Prerender },
+  { path: 'project', renderMode: RenderMode.Prerender },  
   // Auth: login público, se renderiza en el servidor (datos por request).
   { path: 'login', renderMode: RenderMode.Server },
   { path: 'login/**', renderMode: RenderMode.Server },
-  // Legacy del auth anterior (/auth): redirigen a /login (ver app.routes.ts).
-  { path: 'auth', renderMode: RenderMode.Server },
-  { path: 'auth/**', renderMode: RenderMode.Server },
   { path: 'register', renderMode: RenderMode.Server },
   { path: 'register/**', renderMode: RenderMode.Server },
   // Admin: privado, sin SEO. Se renderiza en el navegador (client-side).

@@ -1,11 +1,12 @@
 import { Routes } from "@angular/router";
-import { MainLayoutComponent } from "./layouts/main-layout-component/main-layout-component";
-import { NotFoundPage } from "./shared/pages/not-found-page/not-found-page";
-import { AdminLayoutComponent } from "./layouts/admin-layout-component/admin-layout-component";
+import { MainLayoutComponent } from "@layouts/main-layout-component/main-layout-component";
+import { NotFoundPage } from "@shared/pages/not-found-page/not-found-page";
+import { AdminLayoutComponent } from "@layouts/admin-layout-component/admin-layout-component";
 import { authGuard } from "@core/guards/auth-guard";
-import { ForbiddenPage } from "./shared/pages/forbidden-page/forbidden-page";
+import { ForbiddenPage } from "@shared/pages/forbidden-page/forbidden-page";
 import { LibraryPage } from "@features/url-grp/pages/library-page/library-page";
 import { Role } from "@shared/constants/routes-constant";
+import { ProjectDetailPage } from "@features/project/pages/project-detail-page/project-detail-page";
 
 export const routes: Routes = [
 	{
@@ -24,20 +25,11 @@ export const routes: Routes = [
 				path: "register",
 				loadChildren: () => import("@features/auth/register.routes").then((m) => m.routes),
 			},
+			{
+				path: "project",
+				component: ProjectDetailPage
+			},
 		],
-	},
-	// Rutas legacy del auth anterior (/auth): redirigen a las nuevas.
-	{
-		path: "auth",
-		redirectTo: "login",
-		pathMatch: "full",
-	},
-	{
-		path: "auth/github/callback",
-		redirectTo: ({ queryParams }) => {
-			const query = new URLSearchParams(queryParams as Record<string, string>).toString();
-			return query ? `/login/github/callback?${query}` : "/login/github/callback";
-		},
 	},
 	{
 		path: "admin",
@@ -66,7 +58,7 @@ export const routes: Routes = [
 			},
 			{
 				path: "project",
-				loadChildren: () => import("@features/project/project.routes").then((m) => m.routes),
+				loadChildren: () => import("@features/project/project-detail.routes").then((m) => m.routes),
 			},
 		],
 	},
