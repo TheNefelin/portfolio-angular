@@ -62,9 +62,9 @@ describe('UserDetailsComponent', () => {
     expect(img?.getAttribute('ngsrc') || img?.src).toContain('pic.jpg');
   });
 
-  it('should fall back to /images/user.png when picture_url is null', () => {
+  it('should fall back to /images/user.webp when picture_url is null', () => {
     const img = fixture.nativeElement.querySelector('img') as HTMLImageElement;
-    expect(img?.getAttribute('ngsrc') || img?.src).toContain('user.png');
+    expect(img?.getAttribute('ngsrc') || img?.src).toContain('user.webp');
   });
 
   it('should display role and provider', () => {

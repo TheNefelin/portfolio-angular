@@ -24,6 +24,6 @@ export class UserDetailsComponent {
   });
   
   protected readonly pictureUrl = computed(
-    () => this.userProfile().picture_url || '/images/user.png',
+    () => this.userProfile().picture_url || '/images/user.webp',
   );
 }
