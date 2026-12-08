@@ -6,7 +6,6 @@ import { authGuard } from "@core/guards/auth-guard";
 import { ForbiddenPage } from "@shared/pages/forbidden-page/forbidden-page";
 import { LibraryPage } from "@features/url-grp/pages/library-page/library-page";
 import { Role } from "@shared/constants/routes-constant";
-import { ProjectDetailPage } from "@features/project/pages/project-detail-page/project-detail-page";
 
 export const routes: Routes = [
 	{
@@ -27,7 +26,7 @@ export const routes: Routes = [
 			},
 			{
 				path: "project",
-				component: ProjectDetailPage
+				loadChildren: () => import("@features/project/project-detail.routes").then(m => m.routes),
 			},
 		],
 	},
@@ -58,7 +57,7 @@ export const routes: Routes = [
 			},
 			{
 				path: "project",
-				loadChildren: () => import("@features/project/project-detail.routes").then((m) => m.routes),
+				loadChildren: () => import("@features/project/project.routes").then((m) => m.routes),
 			},
 		],
 	},
