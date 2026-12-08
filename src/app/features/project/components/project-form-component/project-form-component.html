@@ -104,7 +104,7 @@
           class="select w-full"
           [value]="formData().project_status_id ?? ''"
           (change)="updateStatus(statusSelect.value)">
-          <option value="">Sin estado (development)</option>
+          <option value="">Sin estado (Development)</option>
           @for (status of computedStatusList(); track status.id_project_status) {
             <option [value]="status.id_project_status">{{ status.name }}</option>
           }
