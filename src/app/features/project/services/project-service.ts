@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { ApiService } from '@core/services/api-service';
-import { ProjectModel, SaveProjectModel } from '@features/project/models/project-model';
+import { ProjectDetailModel, ProjectModel, ProjectStatusModel, SaveProjectModel } from '@features/project/models/project-model';
 import { PaginationRequestModel } from '@shared/models/pagination-request-model';
 import { PaginationResponseModel } from '@shared/models/pagination-response-model';
 import { UploadImageModel } from '@shared/models/upload-image-model';
@@ -28,11 +28,17 @@ export class ProjectService {
     );
   }
 
-  getById(id: number): Observable<ProjectModel | null> {
-    return this.apiService.getById<ProjectModel | null>(
+  getById(id: number): Observable<ProjectDetailModel | null> {
+    return this.apiService.getById<ProjectDetailModel | null>(
       this.endpoint, id
     );
-  }  
+  }
+
+  getStatuses(): Observable<ProjectStatusModel[]> {
+    return this.apiService.getAll<ProjectStatusModel[]>(
+      `${this.endpoint}/statuses`
+    );
+  }
 
   create(item: SaveProjectModel): Observable<ProjectModel> {
     return this.apiService.create<ProjectModel, SaveProjectModel>(

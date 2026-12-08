@@ -62,6 +62,56 @@
       </fieldset>
 
       <fieldset class="fieldset">
+        <label class="label" for="project-year">Año</label>
+        <input
+          id="project-year"
+          #year
+          type="number" class="input w-full" placeholder="2026"
+          [value]="formData().year ?? ''"
+          (input)="updateYear(year.value)"
+        />
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <label class="label" for="project-role">Rol</label>
+        <input
+          id="project-role"
+          #role
+          type="text" class="input w-full" placeholder="Full-stack"
+          [value]="formData().role ?? ''"
+          (input)="updateRole(role.value)"
+          maxlength="100"
+        />
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <label class="label" for="project-duration">Duración</label>
+        <input
+          id="project-duration"
+          #duration
+          type="text" class="input w-full" placeholder="~5 meses"
+          [value]="formData().duration ?? ''"
+          (input)="updateDuration(duration.value)"
+          maxlength="100"
+        />
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <label class="label" for="project-status">Estado</label>
+        <select
+          id="project-status"
+          #statusSelect
+          class="select w-full"
+          [value]="formData().project_status_id ?? ''"
+          (change)="updateStatus(statusSelect.value)">
+          <option value="">Sin estado (development)</option>
+          @for (status of computedStatusList(); track status.id_project_status) {
+            <option [value]="status.id_project_status">{{ status.name }}</option>
+          }
+        </select>
+      </fieldset>
+
+      <fieldset class="fieldset">
         <label class="label cursor-pointer justify-start gap-2 pt-2">
           <input
             #isEnabled
@@ -111,6 +161,19 @@
       <app-select-list-component
         [data]="formTechnologyList()"
         (deleteItem)="onDeleteTechnology($event)"/>
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <span class="label">Proyectos relacionados</span>
+      <app-select-search-component
+        [items]="computedProjectList()"
+        [isLoading]="isLoading()"
+        [clearTrigger]="clearSelectTrigger()"
+        (selectionChange)="updateRelated($event)"/>
+
+      <app-select-list-component
+        [data]="formRelatedList()"
+        (deleteItem)="onDeleteRelated($event)"/>
     </fieldset>
   </section>
 

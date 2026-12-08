@@ -3,7 +3,7 @@ import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@core/services/toast-service';
 import { LanguageService } from '@features/language/services/language-service';
-import { SaveProjectModel } from '@features/project/models/project-model';
+import { SaveProjectModel, ProjectStatusModel } from '@features/project/models/project-model';
 import { ProjectService } from '@features/project/services/project-service';
 import { TechnologyService } from '@features/technology/services/technology-service';
 import { ROUTES_CONSTANTS } from '@shared/constants/routes-constant';
@@ -37,6 +37,8 @@ export class ProjectFormPage {
       this.getProjectByIdRX,
       this.getAllLanguageRX,
       this.getAllTechnologyRX,
+      this.getAllStatusRX,
+      this.getAllProjectsRX,
     ].some(e => e.isLoading())
   );
 
@@ -60,6 +62,15 @@ export class ProjectFormPage {
   protected readonly computedTechnologyList = computed<SelectItemModel[]>(() => {
     const items = this.getAllTechnologyRX.value() ?? [];
     return items.map(e => ({ id: e.id_technology, name: e.name, img_url: e.img_url }));
+  });
+
+  protected readonly computedStatusList = computed<ProjectStatusModel[]>(() => this.getAllStatusRX.value() ?? []);
+  protected readonly computedProjectList = computed<SelectItemModel[]>(() => {
+    const items = this.getAllProjectsRX.value() ?? [];
+    // El proyecto actual no puede relacionarse consigo mismo.
+    return items
+      .filter(e => e.id_project !== this.routeId())
+      .map(e => ({ id: e.id_project, name: e.name, img_url: e.img_url }));
   });
 
   protected readonly getProjectByIdRX = rxResource({
@@ -92,6 +103,28 @@ export class ProjectFormPage {
       return this.technologyService.getAll().pipe(
         catchError(err => {
           console.error('[TechnologyService::ProjectFormPage] getAllTechnologyRX:', err);
+          return of([]);
+        })
+      );
+    },
+  });
+
+  protected readonly getAllStatusRX = rxResource({
+    stream: () => {
+      return this.projectService.getStatuses().pipe(
+        catchError(err => {
+          console.error('[ProjectService::ProjectFormPage] getAllStatusRX:', err);
+          return of([]);
+        })
+      );
+    },
+  });
+
+  protected readonly getAllProjectsRX = rxResource({
+    stream: () => {
+      return this.projectService.getAll().pipe(
+        catchError(err => {
+          console.error('[ProjectService::ProjectFormPage] getAllProjectsRX:', err);
           return of([]);
         })
       );

@@ -4,29 +4,34 @@
 
 ## Tarea activa
 
-Cerrada: un 401 por sesión vencida limpia la sesión y redirige a `/login`. Commit pendiente del usuario.
+En curso: feature de detalle de proyecto. Front: modelos y form del admin listos; falta el render en la detail (la hace el usuario).
 
 ## Último avance comprobado
 
-- `errorInterceptor`: ante 401 fuera de `/auth/{login,register,google,github,apple}` y de la sonda `auth/me`, llama `SessionService.clear()`, muestra un toast único de "sesión expiró" y navega a `/login`. Ya no abre el modal en ese caso.
-- `error-interceptor.spec.ts` (nuevo): 4 tests (redirect, aviso único, login sin redirect, sonda sin modal).
-- En navegador, `/admin` sin sesión sigue redirigiendo a `/login` sin errores de DI.
+- `project-model.ts`: `ProjectStatusModel`, `SaveProjectModel` con `year/role/duration/project_status_id/related_ids`, `ProjectModel` con la ficha y `ProjectDetailModel` con `related`.
+- `ProjectService.getStatuses()` y `getById()` devuelve `ProjectDetailModel`.
+- Form del admin: año, rol, duración, estado (select desde la API) y multi-select de proyectos relacionados; se excluye el proyecto actual.
+- Ficha rápida y relacionados en la detail: pendientes de diseño.
 
 ## Archivos tocados
 
-- src/app/core/interceptors/error-interceptor.ts
-- src/app/core/interceptors/error-interceptor.spec.ts
-- DEVELOPMENT.md
-- .baseline/session.md
+- src/app/features/project/models/project-model.ts
+- src/app/features/project/services/project-service.ts
+- src/app/features/project/components/project-form-component/*
+- src/app/features/project/pages/project-form-page/*
 
 ## Pruebas ejecutadas y resultado real
 
-- pnpm lint: limpio. pnpm build: OK. pnpm test --watch=false: 61 archivos, 105/105.
+- pnpm lint: limpio.
+- pnpm build: OK.
+- pnpm test --watch=false: 61 archivos, 105/105.
+- En navegador: `/project/6` sigue renderizando la detail con sus datos.
 
-## Hallazgo ajeno (no tocado)
+## Bloqueos
 
-- La WIP de `project-detail` rompe el SSR: `project-detail.routes.ts` tiene `path: '/:id'` (no puede empezar con `/`) → NG04014 al extraer rutas. Debe ser `':id'`.
+- Sin sesión admin no se pudo probar el form en navegador.
 
 ## Siguiente paso
 
-- Corregir la ruta de `project-detail` (lo hace el usuario) y terminar esa page.
+- Render de la ficha y los relacionados en la detail.
+- Cargar las descripciones de `PROJECT_DESCRIPTIONS.txt`.

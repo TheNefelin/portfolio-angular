@@ -1,5 +1,5 @@
 import { Component, input, linkedSignal, output, signal } from '@angular/core';
-import { ProjectModel, SaveProjectModel } from '@features/project/models/project-model';
+import { ProjectDetailModel, ProjectStatusModel, SaveProjectModel } from '@features/project/models/project-model';
 import { SelectItemModel } from '@shared/models/select-item-model';
 import { ImagePickerComponent } from '@shared/components/image-picker-component/image-picker-component';
 import { MessageErrorComponent } from '@shared/components/message-error-component/message-error-component';
@@ -17,9 +17,11 @@ export class ProjectFormComponent {
   readonly isLoading = input<boolean>(false);
   readonly isSaving = input<boolean>(false);
   readonly isEditMode = input<boolean>(false);
-  readonly computedProject = input<ProjectModel | null>(null);
+  readonly computedProject = input<ProjectDetailModel | null>(null);
   readonly computedLanguageList = input<SelectItemModel[]>([]);
   readonly computedTechnologyList = input<SelectItemModel[]>([]);
+  readonly computedStatusList = input<ProjectStatusModel[]>([]);
+  readonly computedProjectList = input<SelectItemModel[]>([]);
   protected readonly submitted = output<{ data: SaveProjectModel; file: File | null }>();
   protected readonly deleteImage = output<void>();
 
@@ -35,10 +37,15 @@ export class ProjectFormComponent {
       description: item?.description ?? null,
       repo_url: item?.repo_url ?? null,
       app_url: item?.app_url ?? null,
+      year: item?.year ?? null,
+      role: item?.role ?? null,
+      duration: item?.duration ?? null,
+      project_status_id: item?.project_status?.id_project_status ?? null,
       is_enabled: item?.is_enabled ?? false,
       sort: item?.sort ?? 0,
       language_ids: item?.languages.map(e => e.id_language) ?? [],
-      technology_ids: item?.technologies.map(e => e.id_technology) ?? []
+      technology_ids: item?.technologies.map(e => e.id_technology) ?? [],
+      related_ids: item?.related.map(e => e.id_project) ?? []
     }
   });
   protected formLanguageList = linkedSignal<SelectItemModel[]>(() => {
@@ -48,6 +55,10 @@ export class ProjectFormComponent {
   protected formTechnologyList = linkedSignal<SelectItemModel[]>(() => {
     const ids = this.formData().technology_ids;
     return this.computedTechnologyList().filter(e => ids.includes(e.id));
+  });
+  protected formRelatedList = linkedSignal<SelectItemModel[]>(() => {
+    const ids = this.formData().related_ids;
+    return this.computedProjectList().filter(e => ids.includes(e.id));
   });
 
   protected onDeleteImageClick(): void {
@@ -71,6 +82,13 @@ export class ProjectFormComponent {
     }));
   }
 
+  protected onDeleteRelated(item: SelectItemModel): void {
+    this.formData.update(data => ({
+      ...data,
+      related_ids: data.related_ids.filter(id => id !== item.id)
+    }));
+  }
+
   protected updateName(value: string): void {
     this.formData.update(d => ({ ...d, name: value }));
     this.errorMessage.set(null);
@@ -89,6 +107,30 @@ export class ProjectFormComponent {
   protected updateAppUrl(value: string): void {
     this.formData.update(d => ({ ...d, app_url: value }));
     this.errorMessage.set(null);
+  }
+
+  protected updateYear(value: string): void {
+    const parsed = Number(value);
+    this.formData.update(d => ({
+      ...d,
+      year: value.trim() === '' || Number.isNaN(parsed) ? null : parsed
+    }));
+    this.errorMessage.set(null);
+  }
+
+  protected updateRole(value: string): void {
+    this.formData.update(d => ({ ...d, role: value.trim() ? value : null }));
+    this.errorMessage.set(null);
+  }
+
+  protected updateDuration(value: string): void {
+    this.formData.update(d => ({ ...d, duration: value.trim() ? value : null }));
+    this.errorMessage.set(null);
+  }
+
+  protected updateStatus(value: string): void {
+    const parsed = Number(value);
+    this.formData.update(d => ({ ...d, project_status_id: parsed > 0 ? parsed : null }));
   }
 
   protected updateIsEnable(checked: boolean): void {
@@ -129,6 +171,20 @@ export class ProjectFormComponent {
     });
   }
 
+  protected updateRelated(item: SelectItemModel): void {
+    this.clearSelectTrigger.update(e => e + 1);
+
+    this.formData.update(data => {
+      const exists = data.related_ids.some(id => id === item.id)
+      if (exists) return data;
+
+      return {
+        ...data,
+        related_ids: [...data.related_ids, item.id]
+      }
+    });
+  }
+
   protected onSelectedFile(file: File | null): void {
     this.selectedFile.set(file);
   }
@@ -144,10 +200,22 @@ export class ProjectFormComponent {
       return;
     }
 
+    const year = this.formData().year;
+    if (year !== null && (year < 1900 || year > 2100)) {
+      this.errorMessage.set('El año debe estar entre 1900 y 2100');
+      return;
+    }
+
     this.submitted.emit({
-      data: { ...this.formData(), name, description: this.formData().description?.trim() || null },
+      data: {
+        ...this.formData(),
+        name,
+        description: this.formData().description?.trim() || null,
+        role: this.formData().role?.trim() || null,
+        duration: this.formData().duration?.trim() || null,
+      },
       file: this.selectedFile()
     });
     this.errorMessage.set(null);
-  }  
+  }
 }
