@@ -8,16 +8,18 @@ import express from 'express';
 import { join } from 'node:path';
 
 // [BFF] ── Inicio del código propio ─────────────────────────────────────────
-// prepara el entorno, CSP con nonce y monta el proxy (no son del scaffold).
+// prepara el entorno, las cabeceras de seguridad y monta el proxy (no son del scaffold).
 // `env` va PRIMERO: deja process.env listo antes de que config lo lea.
 import '@server/config/env';
 import { bff } from '@server/bff';
+import { securityHeaders } from '@server/middleware/security-headers';
 import { environment } from '@environments/environment';
 // [BFF] ── Fin del código propio ────────────────────────────────────────────
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
+app.disable('x-powered-by');
 
 // [BFF] ── Inicio del código propio ─────────────────────────────────────────
 // Hosts que Angular acepta (protección SSRF), separados por coma y sin
@@ -33,7 +35,8 @@ const angularApp = new AngularNodeAppEngine({ allowedHosts });
 
 // [BFF] ── Inicio del código propio ─────────────────────────────────────────
 // Todo lo de este bloque es nuestro (BFF), NO parte del server.ts original:
-// CSP con nonce (producción) y proxy /ssr-api que oculta la URL de la API.
+// cabeceras de seguridad y proxy /ssr-api que oculta la URL de la API.
+app.use(securityHeaders);
 app.use(environment.ssrApiUrlPrefix, bff);
 // [BFF] ── Fin del código propio ────────────────────────────────────────────
 

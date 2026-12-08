@@ -45,11 +45,11 @@
 | Aceptado | Sesión en cookies HttpOnly emitidas por el BFF, con CSRF y rate limiting. | Los tokens no llegan al bundle del navegador; el BFF los gestiona. |
 | Aceptado | Formularios con `(submit)` nativo y `preventDefault()`; sin `FormsModule`, `(ngSubmit)` no se dispara. | Evita recargas de página silenciosas. |
 | Aceptado | Los modelos de `features/*/models` reflejan los DTO del backend (campos reales; el response no hereda del request). | El tipo no miente sobre lo que llega por HTTP. |
+| Aceptado | Cabeceras de seguridad en el BFF (CSP con `'unsafe-inline'` por scripts inline del SSR, XFO DENY, nosniff, Referrer-Policy, HSTS en HTTPS). | Mitiga clickjacking y sniffing. |
 
 ## Pendientes
 
 - Registro: MVP con auto-login -> HOME; falta verificación por correo (fase 2).
-- Seguridad: faltan cabeceras en el BFF (CSP, X-Frame-Options/frame-ancestors, nosniff, Referrer-Policy); `server.ts` menciona CSP con nonce pero no está implementado.
 - Seguridad: auditoría de logins fallidos; email verificado, reset y name/lastname.
 
 ## Seguridad

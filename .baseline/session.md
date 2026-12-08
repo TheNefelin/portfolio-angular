@@ -4,30 +4,24 @@
 
 ## Tarea activa
 
-Cerrada: pen testing (SQLi, XSS, CSRF) y revisión de seguridad del BFF. Sin cambios de código.
+Cerrada: pen testing y cabeceras de seguridad en el BFF. Commit pendiente del usuario.
 
 ## Último avance comprobado
 
-- SQLi: no hay SQL crudo en el backend; SQLAlchemy parametriza. Payloads en login devolvieron 401 (el log muestra `$1::VARCHAR` con el texto literal). Sin 500.
-- XSS: no hay `innerHTML`, `bypassSecurityTrust`, `eval` ni `DomSanitizer`; Angular escapa por defecto y sanea `[href]`.
-- CSRF: doble envío + chequeo de Origin en `csrfGuard`. Verificado: POST con cookies y sin `X-CSRF-Token` -> 403; con token coincidente -> pasa al backend (401). Cookies `SameSite=Lax`, HttpOnly para access/refresh.
-- Traversal/SSRF en el BFF: allowlist + normalización de URL; intentos `..` y `%5c` -> 404 (contenidos).
-- Rate limiting: verificado 429 en `/ssr-api/auth/login`.
-- Auditoría de logins: evento `login_failed` confirmado en el log real.
+- Nuevo `server/middleware/security-headers.ts`: CSP, `X-Frame-Options: DENY`, nosniff, Referrer-Policy, Permissions-Policy y HSTS (solo HTTPS). Se monta en `server.ts`, que además desactiva `X-Powered-By`.
+- CSP con `'unsafe-inline'` en script/style porque el SSR de Angular inyecta scripts inline sin nonce; permite Google Identity Services, Google Fonts, Cloudinary y avatares de Google/GitHub.
+- Pen testing: SQLi en login sin bypass (consulta parametrizada); XSS sin sinks inseguros; CSRF verificado (403 sin header, pasa con token); traversal del BFF contenido; rate limit 429 confirmado; evento `login_failed` visible en el log real.
 
-## Hallazgo pendiente
+## Verificación
 
-- Faltan cabeceras de seguridad: CSP, X-Frame-Options/frame-ancestors, X-Content-Type-Options, Referrer-Policy. Solo hay `X-Powered-By: Express`. El comentario de `server.ts` dice "CSP con nonce" pero no está implementado.
+- `pnpm lint` limpio; `pnpm build` OK; `pnpm test --watch=false`: 59 archivos, 100/100.
+- Dinámico (dev server levantado y detenido): `/login` responde con CSP y sin `X-Powered-By`; HOME y `/login` cargan sin violaciones de CSP; GIS y las imágenes siguen cargando.
 
-## Pruebas ejecutadas y resultado real
+## No verificado
 
-- Dinámicas contra localhost (BFF 4200 + API 8000, levantados para la prueba y detenidos después).
-- No probado: XSS almacenado (requiere sesión admin) y mismatch de Origin (no se puede forjar desde el navegador).
-
-## Bloqueos
-
-- Ninguno.
+- XSS almacenado (requiere sesión admin) y mismatch de `Origin` en CSRF (no se puede forjar desde el navegador).
 
 ## Siguiente paso
 
-- Decidir si se agregan las cabeceras de seguridad al BFF.
+- Decidir si se pasa la CSP a nonce (post-proceso del HTML SSR).
+- Verificación de email en el registro (fase 2).
