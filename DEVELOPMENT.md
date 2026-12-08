@@ -49,7 +49,7 @@
 ## Pendientes
 
 - Registro: MVP con auto-login -> HOME; falta verificación por correo (fase 2).
-- GitHub: registrar `.../login/github/callback` como callback URL de la OAuth App.
+- Seguridad: faltan cabeceras en el BFF (CSP, X-Frame-Options/frame-ancestors, nosniff, Referrer-Policy); `server.ts` menciona CSP con nonce pero no está implementado.
 - Seguridad: auditoría de logins fallidos; email verificado, reset y name/lastname.
 
 ## Seguridad

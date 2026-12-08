@@ -4,29 +4,25 @@
 
 ## Tarea activa
 
-Cerrada: `description` editable en el formulario de proyectos. Commit pendiente del usuario.
+Cerrada: pen testing (SQLi, XSS, CSRF) y revisión de seguridad del BFF. Sin cambios de código.
 
 ## Último avance comprobado
 
-- `SaveProjectModel.description` + textarea en `project-form-component`; se inicializa desde el proyecto y se envía con trim (vacío -> null).
-- El backend ya lo soportaba (`ProjectRequest.description` opcional, `Project.description` TEXT); no hubo cambios en la API.
-- `ProjectModel` refleja `ProjectResponse` (description, relations), sin `language_ids`/`technology_ids` del request.
-- Nombre de proyecto: 100 caracteres (igual que `VARCHAR(100)` en BD).
-- `angular.json`: `maximumWarning` 500kB -> 550kB; bundle inicial 504.10 kB, sin warning.
+- SQLi: no hay SQL crudo en el backend; SQLAlchemy parametriza. Payloads en login devolvieron 401 (el log muestra `$1::VARCHAR` con el texto literal). Sin 500.
+- XSS: no hay `innerHTML`, `bypassSecurityTrust`, `eval` ni `DomSanitizer`; Angular escapa por defecto y sanea `[href]`.
+- CSRF: doble envío + chequeo de Origin en `csrfGuard`. Verificado: POST con cookies y sin `X-CSRF-Token` -> 403; con token coincidente -> pasa al backend (401). Cookies `SameSite=Lax`, HttpOnly para access/refresh.
+- Traversal/SSRF en el BFF: allowlist + normalización de URL; intentos `..` y `%5c` -> 404 (contenidos).
+- Rate limiting: verificado 429 en `/ssr-api/auth/login`.
+- Auditoría de logins: evento `login_failed` confirmado en el log real.
 
-## Archivos tocados
+## Hallazgo pendiente
 
-- src/app/features/project/models/project-model.ts
-- src/app/features/project/components/project-form-component/project-form-component.{ts,html}
-- angular.json
-- DEVELOPMENT.md
-- .baseline/session.md
+- Faltan cabeceras de seguridad: CSP, X-Frame-Options/frame-ancestors, X-Content-Type-Options, Referrer-Policy. Solo hay `X-Powered-By: Express`. El comentario de `server.ts` dice "CSP con nonce" pero no está implementado.
 
 ## Pruebas ejecutadas y resultado real
 
-- pnpm lint: limpio.
-- pnpm build: OK, sin warning de budget.
-- pnpm test --watch=false: 58 archivos, 97/97.
+- Dinámicas contra localhost (BFF 4200 + API 8000, levantados para la prueba y detenidos después).
+- No probado: XSS almacenado (requiere sesión admin) y mismatch de Origin (no se puede forjar desde el navegador).
 
 ## Bloqueos
 
@@ -34,5 +30,4 @@ Cerrada: `description` editable en el formulario de proyectos. Commit pendiente 
 
 ## Siguiente paso
 
-- Pen testing (SQLi/XSS/CSRF) y auditoría de logins fallidos.
-- Verificación de email en el registro (fase 2).
+- Decidir si se agregan las cabeceras de seguridad al BFF.
