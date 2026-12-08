@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { HeroComponent } from '@features/home/components/hero-component/hero-component';
-import { TitleComponent } from '@features/home/components/title-component/title-component';
+import { TitleComponent } from '@shared/components/title-component/title-component';
 import { SocialComponent } from '@features/home/components/social-component/social-component';
 import { CertificationComponent } from '@features/home/components/certification-component/certification-component';
 import { ConsoleComponent } from '@features/home/components/console-component/console-component';

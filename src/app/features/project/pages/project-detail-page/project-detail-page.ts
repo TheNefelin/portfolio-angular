@@ -6,6 +6,7 @@ import { ProjectDetailModel } from '@features/project/models/project-model';
 import { ProjectService } from '@features/project/services/project-service';
 import { ButtonComponent } from '@shared/components/button-component/button-component';
 import { LoadingComponent } from '@shared/components/loading-component/loading-component';
+import { TitleComponent } from '@shared/components/title-component/title-component';
 import { ROUTES_CONSTANTS } from '@shared/constants/routes-constant';
 import { catchError, map, of } from 'rxjs';
 
@@ -18,7 +19,7 @@ interface DescriptionSection {
 const SECTION_LABELS = /^\s*(description|problem|solution|stack)\s*:\s*(.*)$/i;
 
 @Component({
-  imports: [DatePipe, NgOptimizedImage, LoadingComponent, ButtonComponent, RouterLink],
+  imports: [DatePipe, NgOptimizedImage, LoadingComponent, ButtonComponent, RouterLink, TitleComponent],
   selector: 'app-project-detail-page',
   templateUrl: './project-detail-page.html',
 })

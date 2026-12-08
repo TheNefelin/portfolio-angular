@@ -100,13 +100,6 @@
             @for (rel of project.related; track rel.id_project) {
               <a class="avatar flex items-center gap-2 hover:text-red-400 transition duration-300"
                 [routerLink]="['/project', rel.id_project]">
-                <div class="w-6">
-                  <img
-                    class="rounded"
-                    [ngSrc]="rel.img_url ?? 'images/project_placeholder.webp'"
-                    [alt]="rel.name"
-                    width="24" height="24" />
-                </div>
                 <span>{{ rel.name }}</span>
               </a>
             }
@@ -116,14 +109,7 @@
     </article>
 
     <section class="grid gap-3">
-      <h2 class="bg-gray-700 text-white font-bold rounded p-3 shadow-2xl">
-        <span class="text-rose-300">const </span>
-        <span class="text-white">description</span>
-        <span class="text-blue-300"> = </span>
-        <span class="text-yellow-300">( )</span>
-        <span class="text-blue-300"> => </span>
-        <span class="text-rose-300">{{ '{ ...' }}</span>
-      </h2>
+      <app-title-component title="description"/>
 
       <div class="bg-base-200 rounded-box p-4 md:p-6 shadow-xl grid gap-5">
         @if (descriptionSections().length) {
