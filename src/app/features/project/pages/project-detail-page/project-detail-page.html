@@ -1,1 +1,98 @@
-<pre>{{ computedProject() | json }}</pre>
+<section class="p-4 max-w-5xl mx-auto grid gap-6">
+  <a href="/" class="btn btn-ghost justify-start w-fit">
+    <span class="-rotate-90 text-xl font-mono leading-none">&lt;</span>
+    Volver al inicio
+  </a>
+
+  @if (isLoading()) {
+    <p class="flex gap-2 items-center">
+      <app-loading-component/>
+      LOADING...
+    </p>
+  } @else if (computedProject(); as project) {
+    <article class="card bg-base-100 shadow-2xl">
+      <figure class="p-4">
+        <img
+          class="rounded-xl shadow-2xl aspect-video w-full object-cover"
+          [ngSrc]="project.img_url ?? 'images/project_placeholder.webp'"
+          [alt]="project.name"
+          width="1024" height="576"
+          priority />
+      </figure>
+
+      <div class="card-body gap-4">
+        <h1 class="card-title text-3xl md:text-4xl font-bold">{{ project.name }}</h1>
+
+        <div class="flex flex-wrap gap-2 text-gray-500">
+          @for (language of project.languages; track language.id_language) {
+            <div class="badge badge-outline gap-1 h-auto py-1">
+              <img
+                class="w-4 h-4 rounded-full"
+                [ngSrc]="language.img_url ?? 'images/placeholder.webp'"
+                [alt]="language.name"
+                width="16" height="16" />
+              {{ language.name }}
+            </div>
+          }
+          @for (technology of project.technologies; track technology.id_technology) {
+            <div class="badge badge-outline gap-1 h-auto py-1">
+              <img
+                class="w-4 h-4 rounded-full"
+                [ngSrc]="technology.img_url ?? 'images/placeholder.webp'"
+                [alt]="technology.name"
+                width="16" height="16" />
+              {{ technology.name }}
+            </div>
+          }
+        </div>
+
+        <div class="card-actions">
+          @if (project.repo_url) {
+            <a class="btn btn-neutral" target="_blank" rel="noopener noreferrer" [href]="project.repo_url">
+              Repositorio
+            </a>
+          }
+          @if (project.app_url) {
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" [href]="project.app_url">
+              Ver app
+            </a>
+          }
+          @if (!project.repo_url && !project.app_url) {
+            <p class="text-gray-400">Sin enlaces publicados</p>
+          }
+        </div>
+      </div>
+    </article>
+
+    <section class="grid gap-3">
+      <h2 class="bg-gray-700 text-white font-bold rounded p-3 shadow-2xl">
+        <span class="text-rose-300">const </span>
+        <span class="text-white">descripcion</span>
+        <span class="text-blue-300"> = </span>
+        <span class="text-yellow-300">( )</span>
+        <span class="text-blue-300"> => </span>
+        <span class="text-rose-300">{{ '{ ...' }}</span>
+      </h2>
+
+      <div class="bg-base-200 rounded-box p-4 md:p-6 shadow-xl leading-relaxed whitespace-pre-line">
+        @if (project.description) {
+          {{ project.description }}
+        } @else {
+          <p class="text-gray-500 italic">Sin descripción todavía.</p>
+        }
+      </div>
+    </section>
+
+    <p class="text-sm text-gray-400 text-right">
+      Creado: {{ project.created_at | date:'yyyy-MM-dd' }} · Actualizado: {{ project.updated_at | date:'yyyy-MM-dd' }}
+    </p>
+  } @else {
+    <div class="hero bg-base-200 rounded-box shadow-xl">
+      <div class="hero-content flex-col text-center">
+        <h2 class="text-2xl font-bold">Proyecto no encontrado</h2>
+        <p class="text-gray-500">El id no existe o el proyecto fue eliminado.</p>
+        <a href="/" class="btn btn-neutral">Volver al inicio</a>
+      </div>
+    </div>
+  }
+</section>

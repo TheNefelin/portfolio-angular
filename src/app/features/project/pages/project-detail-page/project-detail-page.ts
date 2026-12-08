@@ -1,21 +1,21 @@
-import { Location } from '@angular/common';
-import { JsonPipe } from '@angular/common';
+import { DatePipe, NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { ProjectModel } from '@features/project/models/project-model';
 import { ProjectService } from '@features/project/services/project-service';
+import { LoadingComponent } from '@shared/components/loading-component/loading-component';
 import { catchError, map, of } from 'rxjs';
 
 @Component({
-  imports: [JsonPipe],
+  imports: [DatePipe, NgOptimizedImage, LoadingComponent],
   selector: 'app-project-detail-page',
   templateUrl: './project-detail-page.html',
 })
 export class ProjectDetailPage {
   // SERVICES ---------------------------------------------------------------
-  private location = inject(Location);
   private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly projectService = inject(ProjectService);
 
   // STATES -----------------------------------------------------------------
   protected readonly paramId = toSignal(
@@ -26,9 +26,6 @@ export class ProjectDetailPage {
   );
 
   // FETCH-SERVICES-STATES --------------------------------------------------
-  private readonly projectService = inject(ProjectService);
-  protected readonly computedProject = computed<ProjectModel | null>(() => this.getProjectByIdRX.value() ?? null);
-
   private readonly getProjectByIdRX = rxResource({
     // Lee el signal directo: si cambia el id (misma page reutilizada) recarga.
     params: () => this.paramId(),
@@ -44,8 +41,8 @@ export class ProjectDetailPage {
     },
   });
 
+  protected readonly computedProject = computed<ProjectModel | null>(() => this.getProjectByIdRX.value() ?? null);
+  protected readonly isLoading = computed<boolean>(() => this.getProjectByIdRX.isLoading());
+
   // EVENTS -----------------------------------------------------------------
-  protected navigateBack(): void {
-    this.location.back();
-  }
 }
