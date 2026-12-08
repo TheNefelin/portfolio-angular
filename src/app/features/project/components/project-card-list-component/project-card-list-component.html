@@ -52,7 +52,7 @@
           </div>
   
           <div class="card-actions justify-center mb-2 text-gray-400">
-            @if (!project.repo_url && !project.app_url) {
+            @if (!project.repo_url && !project.app_url && !project.description) {
               <p>without reference</p>
             } @else {
               @if (project.repo_url) {
@@ -74,6 +74,19 @@
                     <img ngSrc="images/card_app.webp" alt="App image" width="40" height="40" />
                   </div>
                   <span>App</span>
+                </a>
+              }
+
+              @if (project.description) {
+                <a class="avatar flex items-center gap-2 hover:text-red-400 transition timeline-300"
+                  [routerLink]="['/project', project.id_project]">
+
+                  <div class="w-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0076b2" class="w-full h-full">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h8v2H8z"/>
+                    </svg>
+                  </div>
+                  <span>Doc</span>
                 </a>
               }
             }
