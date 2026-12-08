@@ -20,6 +20,34 @@
       <div class="card-body gap-4">
         <h1 class="card-title text-3xl md:text-4xl font-bold">{{ project.name }}</h1>
 
+        <!-- Ficha rápida -->
+        <dl class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+          @if (project.project_status) {
+            <div class="bg-base-200 rounded-box p-3">
+              <dt class="text-gray-500 uppercase text-xs">Status</dt>
+              <dd class="font-semibold">{{ project.project_status.name }}</dd>
+            </div>
+          }
+          @if (project.year) {
+            <div class="bg-base-200 rounded-box p-3">
+              <dt class="text-gray-500 uppercase text-xs">Year</dt>
+              <dd class="font-semibold">{{ project.year }}</dd>
+            </div>
+          }
+          @if (project.role) {
+            <div class="bg-base-200 rounded-box p-3">
+              <dt class="text-gray-500 uppercase text-xs">Role</dt>
+              <dd class="font-semibold">{{ project.role }}</dd>
+            </div>
+          }
+          @if (project.duration) {
+            <div class="bg-base-200 rounded-box p-3">
+              <dt class="text-gray-500 uppercase text-xs">Duration</dt>
+              <dd class="font-semibold">{{ project.duration }}</dd>
+            </div>
+          }
+        </dl>
+
         <div class="flex flex-wrap gap-2 text-gray-500">
           @for (language of project.languages; track language.id_language) {
             <div class="badge badge-outline gap-1 h-auto py-1">
@@ -64,6 +92,26 @@
             <p class="text-gray-400">without reference</p>
           }
         </div>
+
+        <!-- Proyectos relacionados: navegan en ambas direcciones -->
+        @if (project.related.length) {
+          <div class="flex flex-wrap items-center gap-4 border-t border-base-300 pt-3">
+            <span class="text-gray-500 text-sm uppercase">Related:</span>
+            @for (rel of project.related; track rel.id_project) {
+              <a class="avatar flex items-center gap-2 hover:text-red-400 transition duration-300"
+                [routerLink]="['/project', rel.id_project]">
+                <div class="w-6">
+                  <img
+                    class="rounded"
+                    [ngSrc]="rel.img_url ?? 'images/project_placeholder.webp'"
+                    [alt]="rel.name"
+                    width="24" height="24" />
+                </div>
+                <span>{{ rel.name }}</span>
+              </a>
+            }
+          </div>
+        }
       </div>
     </article>
 
@@ -77,9 +125,16 @@
         <span class="text-rose-300">{{ '{ ...' }}</span>
       </h2>
 
-      <div class="bg-base-200 rounded-box p-4 md:p-6 shadow-xl leading-relaxed whitespace-pre-line">
-        @if (project.description) {
-          {{ project.description }}
+      <div class="bg-base-200 rounded-box p-4 md:p-6 shadow-xl grid gap-5">
+        @if (descriptionSections().length) {
+          @for (section of descriptionSections(); track $index) {
+            <div class="grid gap-1">
+              @if (section.label) {
+                <h3 class="text-sm font-bold uppercase tracking-wide text-rose-400">{{ section.label }}</h3>
+              }
+              <p class="leading-relaxed whitespace-pre-line">{{ section.body }}</p>
+            </div>
+          }
         } @else {
           <p class="text-gray-500 italic">No description yet.</p>
         }

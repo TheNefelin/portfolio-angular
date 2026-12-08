@@ -4,28 +4,26 @@
 
 ## Tarea activa
 
-En curso: feature de detalle de proyecto. Front: modelos y form del admin listos; falta el render en la detail (la hace el usuario).
+Cerrada: detalle de proyecto con ficha, relacionados y descripción por secciones. Commit pendiente del usuario.
 
 ## Último avance comprobado
 
-- `project-model.ts`: `ProjectStatusModel`, `SaveProjectModel` con `year/role/duration/project_status_id/related_ids`, `ProjectModel` con la ficha y `ProjectDetailModel` con `related`.
-- `ProjectService.getStatuses()` y `getById()` devuelve `ProjectDetailModel`.
-- Form del admin: año, rol, duración, estado (select desde la API) y multi-select de proyectos relacionados; se excluye el proyecto actual.
-- Ficha rápida y relacionados en la detail: pendientes de diseño.
+- `project-detail-page`: ficha rápida (estado, año, rol, duración; solo si existen), chips de lenguajes/tecnologías, links GitHub/App, relacionados con `RouterLink` (ambas direcciones) y descripción dividida por etiquetas (`Description/Problem/Solution/Stack`).
+- Las cards del HOME muestran el link Doc (azul `#0076b2`, igual que GitHub/App) cuando hay descripción.
+- Form del admin con año, rol, duración, estado y multi-select de relacionados.
 
 ## Archivos tocados
 
-- src/app/features/project/models/project-model.ts
-- src/app/features/project/services/project-service.ts
-- src/app/features/project/components/project-form-component/*
-- src/app/features/project/pages/project-form-page/*
+- src/app/features/project/pages/project-detail-page/*
+- src/app/features/project/components/project-card-list-component/*
+- src/app/features/project/{models,services,components/project-form-component,pages/project-form-page}/*
 
 ## Pruebas ejecutadas y resultado real
 
 - pnpm lint: limpio.
 - pnpm build: OK.
 - pnpm test --watch=false: 61 archivos, 105/105.
-- En navegador: `/project/6` sigue renderizando la detail con sus datos.
+- Navegador: `/project/17` muestra RELATED con Game Guides (Astro) y `/project/18` al revés (par temporal, ya borrado de la BD).
 
 ## Bloqueos
 
@@ -33,5 +31,5 @@ En curso: feature de detalle de proyecto. Front: modelos y form del admin listos
 
 ## Siguiente paso
 
-- Render de la ficha y los relacionados en la detail.
-- Cargar las descripciones de `PROJECT_DESCRIPTIONS.txt`.
+- Cargar las descripciones faltantes (10 proyectos sin `PF_*.md` de respaldo).
+- Verificación de email (fase 2).
