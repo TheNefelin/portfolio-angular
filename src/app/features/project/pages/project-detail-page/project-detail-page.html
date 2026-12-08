@@ -1,8 +1,5 @@
 <section class="p-4 max-w-5xl mx-auto grid gap-6">
-  <a href="/" class="btn btn-ghost justify-start w-fit">
-    <span class="-rotate-90 text-xl font-mono leading-none">&lt;</span>
-    Volver al inicio
-  </a>
+  <app-button-component class="w-fit" [icon]="'goto'" textBtn="Back to home" (clicked)="goHome()" />
 
   @if (isLoading()) {
     <p class="flex gap-2 items-center">
@@ -46,19 +43,25 @@
           }
         </div>
 
-        <div class="card-actions">
+        <div class="card-actions items-center gap-6">
           @if (project.repo_url) {
-            <a class="btn btn-neutral" target="_blank" rel="noopener noreferrer" [href]="project.repo_url">
-              Repositorio
+            <a class="avatar flex items-center gap-2 hover:text-red-400 transition duration-300" target="_blank" rel="noopener noreferrer" [href]="project.repo_url">
+              <div class="w-6">
+                <img ngSrc="images/hero_github.webp" alt="GitHub image" width="24" height="24" />
+              </div>
+              <span>GitHub</span>
             </a>
           }
           @if (project.app_url) {
-            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" [href]="project.app_url">
-              Ver app
+            <a class="avatar flex items-center gap-2 hover:text-red-400 transition duration-300" target="_blank" rel="noopener noreferrer" [href]="project.app_url">
+              <div class="w-6">
+                <img ngSrc="images/card_app.webp" alt="App image" width="24" height="24" />
+              </div>
+              <span>App</span>
             </a>
           }
           @if (!project.repo_url && !project.app_url) {
-            <p class="text-gray-400">Sin enlaces publicados</p>
+            <p class="text-gray-400">without reference</p>
           }
         </div>
       </div>
@@ -67,7 +70,7 @@
     <section class="grid gap-3">
       <h2 class="bg-gray-700 text-white font-bold rounded p-3 shadow-2xl">
         <span class="text-rose-300">const </span>
-        <span class="text-white">descripcion</span>
+        <span class="text-white">description</span>
         <span class="text-blue-300"> = </span>
         <span class="text-yellow-300">( )</span>
         <span class="text-blue-300"> => </span>
@@ -78,20 +81,20 @@
         @if (project.description) {
           {{ project.description }}
         } @else {
-          <p class="text-gray-500 italic">Sin descripción todavía.</p>
+          <p class="text-gray-500 italic">No description yet.</p>
         }
       </div>
     </section>
 
     <p class="text-sm text-gray-400 text-right">
-      Creado: {{ project.created_at | date:'yyyy-MM-dd' }} · Actualizado: {{ project.updated_at | date:'yyyy-MM-dd' }}
+      Created: {{ project.created_at | date:'yyyy-MM-dd' }} · Updated: {{ project.updated_at | date:'yyyy-MM-dd' }}
     </p>
   } @else {
     <div class="hero bg-base-200 rounded-box shadow-xl">
       <div class="hero-content flex-col text-center">
-        <h2 class="text-2xl font-bold">Proyecto no encontrado</h2>
-        <p class="text-gray-500">El id no existe o el proyecto fue eliminado.</p>
-        <a href="/" class="btn btn-neutral">Volver al inicio</a>
+        <h2 class="text-2xl font-bold">Project not found</h2>
+        <p class="text-gray-500">The id does not exist or the project was deleted.</p>
+        <app-button-component [icon]="'goto'" textBtn="Back to home" (clicked)="goHome()" />
       </div>
     </div>
   }
