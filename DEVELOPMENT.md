@@ -50,7 +50,7 @@
 ## Pendientes
 
 - Registro: MVP con auto-login -> HOME; falta verificación por correo (fase 2).
-- Seguridad: auditoría de logins fallidos; email verificado, reset y name/lastname.
+- Seguridad: email verificado, reset de password y name/lastname en el registro.
 
 ## Seguridad
 
