@@ -3,17 +3,24 @@
   <app-hero-component/>
 </section>
 
-<app-title-component id="id_me" title="aboutMe"/>
-<app-console-component/>
+<section class="mx-auto grid gap-4 max-w-3xl p-4">
+  <app-title-component id="id_me" title="aboutMe"/>
+  <app-console-component/>
 
-<app-title-component id="id_Experience" title="someExperience"/>
-<app-code-component/>
+  <app-title-component id="id_Experience" title="someExperience"/>
+  <app-code-component/>
 
-<app-title-component id="id_projects" title="someProjects"/>
+  <app-title-component id="id_projects" title="someProjects"/>
+</section>
+
 <app-project-card-list-component [projectList]="computedProjectList()"/>
 
-<app-title-component id="id_certifications" title="someCertifications"/>
+<section class="mx-auto max-w-3xl p-4">
+  <app-title-component id="id_certifications" title="someCertifications"/>
+</section>
 <app-certification-component/>
 
-<app-title-component id="id_socials" title="someSocials"/>
+<section class="mx-auto max-w-3xl p-4">
+  <app-title-component id="id_socials" title="someSocials"/>
+</section>
 <app-social-component/>
